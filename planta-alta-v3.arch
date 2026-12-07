@@ -1,4 +1,4 @@
-plan "Planta Alta V3 — Con Lavandería Norte (5.00 x 21.00 m)" {
+plan "Planta Alta V3 — Accesible y Obra (5.00 x 21.00 m)" {
   units mm
   grid 25
   paper A3 portrait
@@ -18,7 +18,7 @@ plan "Planta Alta V3 — Con Lavandería Norte (5.00 x 21.00 m)" {
   # ==================== DEPARTAMENTO NORTE ====================
   zone depto_norte "Depto. Norte" {
     room id=bano_norte at (0, 1275) size 1450x2100 label "Baño N" uses bath floor tile
-    room id=dist_norte at (0, 3375) size 1450x1200 label "Dist. N" at (725, 4325) uses hall floor timber
+    room id=dist_norte at (0, 3375) size 1450x1200 label "Dist. N" at (725, 4275) uses hall floor timber
     room id=dorm_norte at (1450, 1275) size 3400x3300 label "Dormitorio N" uses bedroom floor timber
     room id=sala_norte polygon (0, 4575) (4850, 4575) (4850, 8075) (1150, 8075) (1150, 6825) (0, 6825) label "Sala N" at (2500, 5600) uses living floor timber
     room id=lav_norte at (0, 6825) size 1150x1250 label "Lav. N" uses utility floor tile
@@ -57,26 +57,26 @@ plan "Planta Alta V3 — Con Lavandería Norte (5.00 x 21.00 m)" {
   dim (4925, 0)->(-75, 0) offset 1350 text "ANCHO EXTERIOR TOTAL: 5.00 m"
   dim (-75, 0)->(-75, 21000) offset 2050 text "LARGO TOTAL EXTERIOR: 21.00 m (19.80 m edif. + 1.20 m balcón)"
 
-  # ==================== PUERTAS Y ACCESOS ====================
-  # Salida amplia al Balcón Norte desde Dormitorio N
-  door id=d_balcon_n glazed_sliding on dorm_norte.top at 2150 from dorm_norte.left width 1800 slide left open 0.5
+  # ==================== PUERTAS Y ACCESOS (ANCHOS ACCESIBLES >= 85 cm) ====================
+  # Salida amplia al Balcón Norte (2.00 m -> 94 cm paso libre por hoja)
+  door id=d_balcon_n glazed_sliding on dorm_norte.top at 2225 from dorm_norte.left width 2000 slide left open 0.5
 
-  # Distribuidor Privado Norte -> Baño N y Dormitorio N
-  door id=d_bano_n hinged between bano_norte and dist_norte at center width 800 swing into dist_norte
+  # Distribuidor Privado Norte -> Baño N (85 cm) y Dormitorio N (85 cm)
+  door id=d_bano_n hinged between bano_norte and dist_norte at center width 850 swing into dist_norte
   door id=d_dorm_n hinged between dist_norte and dorm_norte at center width 850 swing into dorm_norte
 
-  # Lavandería Norte -> paso hacia Cocina/Sala N (conectada espalda con espalda a fregadero Cocina N)
-  door id=d_lav_n hinged between lav_norte and sala_norte at 625 from lav_norte.top width 800 swing into sala_norte
+  # Lavandería Norte (85 cm) -> paso hacia Cocina/Sala N
+  door id=d_lav_n hinged between lav_norte and sala_norte at 625 from lav_norte.top width 850 swing into sala_norte
 
-  # Hall central -> Entradas a ambos departamentos
+  # Hall central -> Entradas a ambos departamentos (90 cm)
   door id=d_entrada_n hinged between hall and cocina_norte at 650 from hall.right width 900 swing into cocina_norte
   door id=d_entrada_s hinged between hall and cocina_sur at 650 from hall.right width 900 swing into cocina_sur
 
-  # Lavandería Sur -> Cocina Sur
-  door id=d_lav hinged between lavanderia and cocina_sur at 550 from lavanderia.top width 800 swing into cocina_sur
+  # Lavandería Sur (85 cm) -> Cocina Sur
+  door id=d_lav hinged between lavanderia and cocina_sur at 625 from lavanderia.top width 850 swing into cocina_sur
 
-  # Distribuidor Privado Sur -> Baño S y Dormitorio S
-  door id=d_bano_s hinged between dist_sur and bano_sur at center width 800 swing into dist_sur
+  # Distribuidor Privado Sur -> Baño S (85 cm) y Dormitorio S (85 cm)
+  door id=d_bano_s hinged between dist_sur and bano_sur at center width 850 swing into dist_sur
   door id=d_dorm_s hinged between dist_sur and dorm_sur at center width 850 swing into dorm_sur
 
   # ==================== VENTANAS (LUZ NATURAL EN TODOS LOS AMBIENTES) ====================
@@ -91,24 +91,24 @@ plan "Planta Alta V3 — Con Lavandería Norte (5.00 x 21.00 m)" {
   window id=w_dorm_s_b sliding on dorm_sur.bottom at center width 1600 sill 900
   window id=w_bano_s tilt on bano_sur.bottom at center width 600 sill 1500
 
-  # ==================== MOBILIARIO DEPTO. NORTE ====================
-  # Baño Norte
+  # ==================== MOBILIARIO DEPTO. NORTE (HOLGURAS OPTIMIZADAS) ====================
+  # Baño Norte (WC con holgura equilibrada)
   furniture shower in bano_norte anchor top-left flush size 850x850
-  furniture wc against bano_norte.left offset 1450 size 400x650 in bano_norte
+  furniture wc against bano_norte.left offset 1425 size 400x650 in bano_norte
   furniture basin against bano_norte.right offset 1350 size 500x400 in bano_norte
 
-  # Dormitorio Norte
-  furniture double_bed against dorm_norte.left offset 1250 size 1500x2000 in dorm_norte
-  furniture wardrobe against dorm_norte.bottom offset 2150 size 1800x550 in dorm_norte
+  # Dormitorio Norte (paso libre >= 90 cm hacia balcón y puerta)
+  furniture double_bed against dorm_norte.left offset 1100 size 1450x1900 in dorm_norte
+  furniture wardrobe against dorm_norte.bottom offset 2400 size 1600x550 in dorm_norte
 
   # Sala Norte
   furniture tv_unit against sala_norte.top offset 3100 size 1800x400 in sala_norte
   furniture sofa_l in sala_norte anchor bottom-right flush inset 200 size 2100x1450 rotate 180
 
-  # Lavandería Norte (lavadora pegada al tabique sur, espalda con espalda al fregadero de Cocina N)
-  furniture washer against lav_norte.bottom offset 375 size 600x600 in lav_norte
+  # Lavandería Norte (espalda con espalda al fregadero de Cocina N, holgura >= 45 cm)
+  furniture washer against lav_norte.bottom offset 325 size 550x550 in lav_norte
 
-  # Cocina Norte (fregadero pegado al norte junto a Lav. N -> comparte toma de agua y desagüe!)
+  # Cocina Norte
   furniture kitchen_sink against cocina_norte.left offset 400 size 600x600 in cocina_norte
   furniture stove against cocina_norte.left offset 1000 size 600x600 in cocina_norte
   furniture counter against cocina_norte.left offset 1575 size 550x600 in cocina_norte
@@ -124,7 +124,7 @@ plan "Planta Alta V3 — Con Lavandería Norte (5.00 x 21.00 m)" {
   furniture bar_counter at (2950, 13750) size 1800x700 label "Isla" in cocina_sur
 
   # Lavandería Sur
-  furniture washer against lavanderia.bottom offset 350 size 550x550 in lavanderia
+  furniture washer against lavanderia.bottom offset 325 size 550x550 in lavanderia
 
   # Sala Sur (ANCHO COMPLETO 4.85 m)
   furniture tv_unit against sala_sur.left offset 950 size 1500x400 in sala_sur
@@ -145,9 +145,9 @@ plan "Planta Alta V3 — Con Lavandería Norte (5.00 x 21.00 m)" {
 
   notes "COTAS EN PLANO: milímetros (ej. 3400 = 3.40 m = 340 cm). Ancho total: 5.00 m | Largo total: 21.00 m."
         "ESPESORES: Muros exteriores 15 cm | Tabiques interiores 10 cm | Altura piso-techo 2.80 m (libre 2.60 m)."
-        "LAVANDERÍA NORTE (V3): 1.15 x 1.25 m pegada al muro oeste y espalda con espalda al fregadero de Cocina N (misma tubería)."
+        "MEJORAS V3: Puertas baños y lavanderías ampliadas a 85 cm | Corrediza balcón 200 cm (94 cm libre) | Holguras >= 45 cm."
+        "LAVANDERÍA NORTE: 1.15 x 1.25 m espalda con espalda al fregadero de Cocina N (misma toma de agua y desagüe)."
         "ESCALERA: Hueco en L de llegada desde Planta Baja (ancho libre 105 cm). Colocar baranda h = 100 cm."
-        "PUERTAS: Entradas = 90 cm | Dormitorios = 85 cm | Baños y Lav. = 80 cm | Balcón corrediza = 180 cm (h = 210 cm)."
         "INSTALACIONES: Eje húmedo continuo en muro oeste (Baño N, Lav. N, Cocina N, Lav. S, Cocina S, Baño S)."
 
   title {
@@ -155,6 +155,6 @@ plan "Planta Alta V3 — Con Lavandería Norte (5.00 x 21.00 m)" {
     drawn_by "ArchLang + Antigravity"
     date "2026-12-07"
     number "A-04"
-    revision "V3 Lav N"
+    revision "V3 Final"
   }
 }

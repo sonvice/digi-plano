@@ -31,17 +31,7 @@
   },
   {
     "id": "planta-alta-v3",
-    "label": "Planta Alta V3 — Con Lavandería Norte (5.00 x 21.00 m)",
-    "has_svg": true,
-    "has_pdf": true,
-    "has_dxf": true,
-    "has_png": true,
-    "has_glb": true,
-    "has_3d_html": true
-  },
-  {
-    "id": "planta-alta-v4",
-    "label": "Planta Alta V4 — Accesible y Obra (5.00 x 21.00 m)",
+    "label": "Planta Alta V3 — Accesible y Obra (5.00 x 21.00 m)",
     "has_svg": true,
     "has_pdf": true,
     "has_dxf": true,

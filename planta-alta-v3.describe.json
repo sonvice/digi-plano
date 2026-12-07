@@ -1,7 +1,7 @@
 {
   "ok": true,
-  "plan": "Planta Alta V3 — Con Lavandería Norte (5.00 x 21.00 m)",
-  "caption": "\"Planta Alta V3 — Con Lavandería Norte (5.00 x 21.00 m)\" — a 14-room floor plan, 95.31 m² total: Baño N (3.05 m²), Dist. N (1.74 m²), Dormitorio N (11.22 m²), Sala N (15.54 m²), Lav. N (1.44 m²), Cocina N (12.61 m²), Hall (5.82 m²), Baja P.B. (2.01 m²), and 6 more; 9 doors, 10 windows, entrance via d_balcon_n.",
+  "plan": "Planta Alta V3 — Accesible y Obra (5.00 x 21.00 m)",
+  "caption": "\"Planta Alta V3 — Accesible y Obra (5.00 x 21.00 m)\" — a 14-room floor plan, 95.31 m² total: Baño N (3.05 m²), Dist. N (1.74 m²), Dormitorio N (11.22 m²), Sala N (15.54 m²), Lav. N (1.44 m²), Cocina N (12.61 m²), Hall (5.82 m²), Baja P.B. (2.01 m²), and 6 more; 9 doors, 10 windows, entrance via d_balcon_n.",
   "units": "mm",
   "scale": "1:100",
   "sheet": {
@@ -582,8 +582,8 @@
         "exterior",
         "dorm_norte"
       ],
-      "width": 1800,
-      "relation": "on dorm_norte.top at 2150 from dorm_norte.left",
+      "width": 2000,
+      "relation": "on dorm_norte.top at 2225 from dorm_norte.left",
       "kind": "glazed_sliding",
       "head": 2100
     },
@@ -593,7 +593,7 @@
         "bano_norte",
         "dist_norte"
       ],
-      "width": 800,
+      "width": 850,
       "relation": "between bano_norte and dist_norte at center",
       "head": 2100,
       "centreline_at": {
@@ -621,7 +621,7 @@
         "sala_norte",
         "lav_norte"
       ],
-      "width": 800,
+      "width": 850,
       "relation": "between lav_norte and sala_norte at 625 from lav_norte.top",
       "head": 2100,
       "centreline_at": {
@@ -663,12 +663,12 @@
         "lavanderia",
         "cocina_sur"
       ],
-      "width": 800,
-      "relation": "between lavanderia and cocina_sur at 550 from lavanderia.top",
+      "width": 850,
+      "relation": "between lavanderia and cocina_sur at 625 from lavanderia.top",
       "head": 2100,
       "centreline_at": {
         "x": 1150,
-        "y": 14175
+        "y": 14250
       }
     },
     {
@@ -677,7 +677,7 @@
         "dist_sur",
         "bano_sur"
       ],
-      "width": 800,
+      "width": 850,
       "relation": "between dist_sur and bano_sur at center",
       "head": 2100,
       "centreline_at": {
@@ -860,7 +860,7 @@
       "category": "wc",
       "room": "bano_norte",
       "rotate": 270,
-      "relation": "against bano_norte.left offset 1450"
+      "relation": "against bano_norte.left offset 1425"
     },
     {
       "id": "basin_3",
@@ -874,14 +874,14 @@
       "category": "double_bed",
       "room": "dorm_norte",
       "rotate": 270,
-      "relation": "against dorm_norte.left offset 1250"
+      "relation": "against dorm_norte.left offset 1100"
     },
     {
       "id": "wardrobe_5",
       "category": "wardrobe",
       "room": "dorm_norte",
       "rotate": 180,
-      "relation": "against dorm_norte.bottom offset 2150"
+      "relation": "against dorm_norte.bottom offset 2400"
     },
     {
       "id": "tv_unit_6",
@@ -900,7 +900,7 @@
       "category": "washer",
       "room": "lav_norte",
       "rotate": 180,
-      "relation": "against lav_norte.bottom offset 375"
+      "relation": "against lav_norte.bottom offset 325"
     },
     {
       "id": "kitchen_sink_9",
@@ -972,7 +972,7 @@
       "category": "washer",
       "room": "lavanderia",
       "rotate": 180,
-      "relation": "against lavanderia.bottom offset 350"
+      "relation": "against lavanderia.bottom offset 325"
     },
     {
       "id": "tv_unit_20",
@@ -1381,8 +1381,8 @@
           "exterior",
           "dorm_norte"
         ],
-        "nominalWidth": 1800,
-        "estimatedClearWidth": 840,
+        "nominalWidth": 2000,
+        "estimatedClearWidth": 940,
         "hostCategory": "exterior",
         "hostWallId": "exterior",
         "exterior": true,
@@ -1395,8 +1395,8 @@
           "bano_norte",
           "dist_norte"
         ],
-        "nominalWidth": 800,
-        "estimatedClearWidth": 740,
+        "nominalWidth": 850,
+        "estimatedClearWidth": 790,
         "hostCategory": "partition",
         "hostWallId": "bano_norte|dist_norte",
         "exterior": false,
@@ -1423,8 +1423,8 @@
           "sala_norte",
           "lav_norte"
         ],
-        "nominalWidth": 800,
-        "estimatedClearWidth": 740,
+        "nominalWidth": 850,
+        "estimatedClearWidth": 790,
         "hostCategory": "partition",
         "hostWallId": "sala_norte|lav_norte#2",
         "exterior": false,
@@ -1465,8 +1465,8 @@
           "lavanderia",
           "cocina_sur"
         ],
-        "nominalWidth": 800,
-        "estimatedClearWidth": 740,
+        "nominalWidth": 850,
+        "estimatedClearWidth": 790,
         "hostCategory": "partition",
         "hostWallId": "lavanderia|cocina_sur",
         "exterior": false,
@@ -1479,8 +1479,8 @@
           "dist_sur",
           "bano_sur"
         ],
-        "nominalWidth": 800,
-        "estimatedClearWidth": 740,
+        "nominalWidth": 850,
+        "estimatedClearWidth": 790,
         "hostCategory": "partition",
         "hostWallId": "dist_sur|bano_sur",
         "exterior": false,
@@ -1576,7 +1576,7 @@
         "id": "bano_norte",
         "depthFromEntrance": 3,
         "reachable": true,
-        "bottleneckClearWidth": 740
+        "bottleneckClearWidth": 790
       },
       {
         "id": "dist_norte",
@@ -1588,7 +1588,7 @@
         "id": "dorm_norte",
         "depthFromEntrance": 1,
         "reachable": true,
-        "bottleneckClearWidth": 840
+        "bottleneckClearWidth": 940
       },
       {
         "id": "sala_norte",
@@ -1600,7 +1600,7 @@
         "id": "lav_norte",
         "depthFromEntrance": 4,
         "reachable": true,
-        "bottleneckClearWidth": 740
+        "bottleneckClearWidth": 790
       },
       {
         "id": "cocina_norte",
@@ -1624,7 +1624,7 @@
         "id": "lavanderia",
         "depthFromEntrance": 7,
         "reachable": true,
-        "bottleneckClearWidth": 740
+        "bottleneckClearWidth": 790
       },
       {
         "id": "cocina_sur",
@@ -1648,7 +1648,7 @@
         "id": "bano_sur",
         "depthFromEntrance": 9,
         "reachable": true,
-        "bottleneckClearWidth": 740
+        "bottleneckClearWidth": 790
       },
       {
         "id": "dorm_sur",
@@ -1665,81 +1665,81 @@
     "rooms": [
       {
         "roomId": "bano_norte",
-        "walkDistanceMm": 5900,
+        "walkDistanceMm": 5700,
         "bottleneckClearWidthMm": 700,
-        "detourRatio": 1.77
+        "detourRatio": 1.67
       },
       {
         "roomId": "dist_norte",
-        "walkDistanceMm": 5800,
-        "bottleneckClearWidthMm": 700,
-        "detourRatio": 1.55
+        "walkDistanceMm": 5600,
+        "bottleneckClearWidthMm": 790,
+        "detourRatio": 1.46
       },
       {
         "roomId": "dorm_norte",
-        "walkDistanceMm": 1700,
-        "bottleneckClearWidthMm": 840,
-        "detourRatio": 1.12
+        "walkDistanceMm": 2700,
+        "bottleneckClearWidthMm": 940,
+        "detourRatio": 1.31
       },
       {
         "roomId": "sala_norte",
-        "walkDistanceMm": 8500,
-        "bottleneckClearWidthMm": 700,
-        "detourRatio": 1.81
+        "walkDistanceMm": 8300,
+        "bottleneckClearWidthMm": 790,
+        "detourRatio": 1.75
       },
       {
         "roomId": "lav_norte",
         "walkDistanceMm": 9000,
-        "bottleneckClearWidthMm": 700,
-        "detourRatio": 1.42
+        "bottleneckClearWidthMm": 790,
+        "detourRatio": 1.39
       },
       {
         "roomId": "cocina_norte",
-        "walkDistanceMm": 11100,
-        "bottleneckClearWidthMm": 700,
-        "detourRatio": 1.37
+        "walkDistanceMm": 10900,
+        "bottleneckClearWidthMm": 790,
+        "detourRatio": 1.35
       },
       {
         "roomId": "hall",
-        "walkDistanceMm": 15500,
-        "bottleneckClearWidthMm": 700,
-        "detourRatio": 1.58
+        "walkDistanceMm": 15300,
+        "bottleneckClearWidthMm": 790,
+        "detourRatio": 1.56
       },
       {
         "roomId": "lavanderia",
-        "walkDistanceMm": 21000,
-        "bottleneckClearWidthMm": 700,
-        "detourRatio": 1.63
+        "walkDistanceMm": 20800,
+        "bottleneckClearWidthMm": 790,
+        "detourRatio": 1.62
       },
       {
         "roomId": "cocina_sur",
-        "walkDistanceMm": 17900,
-        "bottleneckClearWidthMm": 700,
-        "detourRatio": 1.5
+        "walkDistanceMm": 17700,
+        "bottleneckClearWidthMm": 790,
+        "detourRatio": 1.49
       },
       {
         "roomId": "sala_sur",
-        "walkDistanceMm": 21300,
-        "bottleneckClearWidthMm": 700,
-        "detourRatio": 1.44
+        "walkDistanceMm": 21100,
+        "bottleneckClearWidthMm": 790,
+        "detourRatio": 1.43
       },
       {
         "roomId": "dist_sur",
-        "walkDistanceMm": 24900,
-        "bottleneckClearWidthMm": 700,
-        "detourRatio": 1.48
+        "walkDistanceMm": 24700,
+        "bottleneckClearWidthMm": 790,
+        "detourRatio": 1.47
       },
       {
         "roomId": "bano_sur",
-        "walkDistanceMm": 25800,
-        "bottleneckClearWidthMm": 700,
-        "detourRatio": 1.46
+        "walkDistanceMm": 25600,
+        "bottleneckClearWidthMm": 790,
+        "detourRatio": 1.44
       },
       {
         "roomId": "dorm_sur",
-        "walkDistanceMm": 26600,
-        "bottleneckClearWidthMm": 700,
-        "detourRatio": 1.56
+        "walkDistanceMm": 26400,
+        "bottleneckClearWidthMm": 790,
+        "detourRatio": 1.54
       }
     ],
     "routes": [
@@ -1747,7 +1747,7 @@
         "fromRoomId": "cocina_norte",
         "toRoomId": "sala_norte",
         "walkDistanceMm": 4000,
-        "bottleneckClearWidthMm": 1700,
+        "bottleneckClearWidthMm": 1900,
         "detourRatio": 1.19
       },
       {
@@ -1760,15 +1760,15 @@
       {
         "fromRoomId": "dorm_norte",
         "toRoomId": "bano_norte",
-        "walkDistanceMm": 4200,
+        "walkDistanceMm": 3000,
         "bottleneckClearWidthMm": 700,
-        "detourRatio": 1.35
+        "detourRatio": 1.25
       },
       {
         "fromRoomId": "dorm_sur",
         "toRoomId": "bano_sur",
         "walkDistanceMm": 3000,
-        "bottleneckClearWidthMm": 740,
+        "bottleneckClearWidthMm": 790,
         "detourRatio": 1.23
       }
     ],
