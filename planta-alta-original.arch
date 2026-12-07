@@ -1,0 +1,153 @@
+plan "Planta Alta — 5.00 x 21.00 m" {
+  units mm
+  grid 25
+  paper A3 portrait
+  scale 1:100
+  north up
+  dims auto all
+  height 2800 clear 2600
+
+  sheet text {
+    decimal "."
+    total "TOTAL"
+  }
+
+  # Balcón Norte exterior (5.00 x 1.20 m, alineado con cara exterior de muros)
+  outdoor id=balcon_norte balcony at (-75, 0) size 5000x1200 label "Balcón Norte" rail top left right
+
+  # ==================== DEPARTAMENTO NORTE ====================
+  zone depto_norte "Depto. Norte" {
+    room id=bano_norte at (0, 1275) size 1450x3150 label "Baño N" uses bath floor tile
+    room id=dorm_norte at (1450, 1275) size 3400x3150 label "Dormitorio N" uses bedroom floor timber
+    room id=sala_norte at (0, 4425) size 4850x3650 label "Sala N" uses living floor timber
+    room id=cocina_norte at (0, 8075) size 4850x2600 label "Cocina N" uses kitchen floor tile
+  }
+
+  # ==================== CIRCULACIÓN CENTRAL ====================
+  zone circulacion "Circulación" {
+    room id=hall at (0, 10675) size 4850x1200 label "Hall" uses hall floor tile
+    room id=caja_escalera at (0, 11875) size 1150x1800 label "Escalera" uses circulation floor tile
+    room id=lavanderia at (0, 13675) size 1150x1400 label "Lav." uses utility floor tile
+  }
+
+  # ==================== DEPARTAMENTO SUR ====================
+  zone depto_sur "Depto. Sur" {
+    room id=cocina_sur at (1150, 11875) size 3700x3200 label "Cocina S" uses kitchen floor tile
+    room id=bano_sur at (0, 15075) size 1450x2600 label "Baño S" uses bath floor tile
+    room id=sala_sur at (1450, 15075) size 3400x2600 label "Sala S" uses living floor timber
+    room id=dorm_sur at (0, 17675) size 4850x3250 label "Dormitorio S" uses bedroom floor timber
+  }
+
+  # ==================== MUROS (EXTERIOR 15 cm, TABIQUES 10 cm) ====================
+  # Ancho entre ejes 4850 + 150 = 5000 mm exactos (5.00 m)
+  # Largo edificado 19650 + 150 = 19800 mm + 1200 mm balcón = 21000 mm exactos (21.00 m)
+  walls from rooms exterior 150 partition 100 {
+    open between sala_norte and cocina_norte
+    open between cocina_sur and sala_sur
+    open between hall and caja_escalera
+  }
+
+  # ==================== ESCALERA EN L ====================
+  stair id=escalera_principal dir up width 1050 {
+    flight at (75, 11875) size 1050x1750
+    landing at (75, 10775) size 1050x1100
+    flight at (1125, 10775) size 2200x1100
+  }
+
+  # ==================== PUERTAS Y ACCESOS ====================
+  # Salida a Balcón Norte desde Dormitorio Norte (puerta lateral + ventana)
+  door id=d_balcon_n hinged on dorm_norte.top at 2750 from dorm_norte.left width 900 swing into dorm_norte
+
+  # Baño Norte <-> Dormitorio Norte
+  door id=d_bano_n hinged between bano_norte and dorm_norte at 1650 from bano_norte.top width 800 swing into dorm_norte
+
+  # Dormitorio Norte <-> Sala Norte (paso a la derecha)
+  door id=d_dorm_n hinged between dorm_norte and sala_norte at 650 from dorm_norte.right width 850 swing into dorm_norte
+
+  # Hall <-> Cocina Norte (entrada Depto. Norte)
+  door id=d_entrada_n hinged between hall and cocina_norte at 650 from hall.right width 900 swing into cocina_norte
+
+  # Hall <-> Cocina Sur (entrada Depto. Sur)
+  door id=d_entrada_s hinged between hall and cocina_sur at 650 from hall.right width 900 swing into cocina_sur
+
+  # Lavandería <-> Cocina Sur
+  door id=d_lav hinged between lavanderia and cocina_sur at 550 from lavanderia.top width 800 swing into cocina_sur
+
+  # Baño Sur <-> Sala Sur
+  door id=d_bano_s hinged between bano_sur and sala_sur at 1300 from bano_sur.top width 800 swing into sala_sur
+
+  # Sala Sur <-> Dormitorio Sur (paso a la derecha)
+  door id=d_dorm_s hinged between sala_sur and dorm_sur at 650 from sala_sur.right width 850 swing into dorm_sur
+
+  # ==================== VENTANAS ====================
+  window id=w_bano_n tilt on bano_norte.top at center width 600 sill 1500
+  window id=w_dorm_n_t sliding on dorm_norte.top at 1100 from dorm_norte.left width 1400 sill 900
+  window id=w_dorm_n_r sliding on dorm_norte.right at 2100 from dorm_norte.top width 1200 sill 900
+  window id=w_sala_n sliding on sala_norte.right at center width 1800 sill 900
+  window id=w_cocina_n sliding on cocina_norte.right at center width 1400 sill 1100
+  window id=w_hall fixed on hall.right at center width 700 sill 1200
+  window id=w_cocina_s sliding on cocina_sur.right at center width 1600 sill 1100
+  window id=w_sala_s sliding on sala_sur.right at center width 1500 sill 900
+  window id=w_dorm_s_r sliding on dorm_sur.right at center width 1500 sill 900
+  window id=w_dorm_s_b sliding on dorm_sur.bottom at center width 2000 sill 900
+
+  # ==================== MOBILIARIO DEPTO. NORTE ====================
+  # Baño Norte
+  furniture basin against bano_norte.top offset 500 size 550x450 in bano_norte
+  furniture wc against bano_norte.left offset 1400 size 400x650 in bano_norte
+  furniture shower in bano_norte anchor bottom-left flush size 900x900
+
+  # Dormitorio Norte
+  furniture double_bed against dorm_norte.top offset 1650 size 1500x2000 in dorm_norte
+  furniture wardrobe against dorm_norte.bottom offset 1100 size 1700x550 in dorm_norte
+
+  # Sala Norte
+  furniture sofa_l in sala_norte anchor top-left flush inset 150 size 2200x1500
+  furniture tv_unit against sala_norte.right offset 1825 size 1600x400 in sala_norte
+
+  # Cocina Norte (mesón izquierdo con fregadero + cocina + encimera + refri + isla)
+  furniture stove against cocina_norte.left offset 400 size 600x600 in cocina_norte
+  furniture counter against cocina_norte.left offset 950 size 500x600 in cocina_norte
+  furniture kitchen_sink against cocina_norte.left offset 1500 size 600x600 in cocina_norte
+  furniture fridge against cocina_norte.left offset 2150 size 650x650 in cocina_norte
+  furniture bar_counter at (2200, 9050) size 700x1600 rotate 90 label "Isla" in cocina_norte
+
+  # ==================== MOBILIARIO DEPTO. SUR ====================
+  # Cocina Sur (mesón superior con cocina + encimera + fregadero + refri + isla)
+  furniture stove against cocina_sur.top offset 350 size 600x600 in cocina_sur
+  furniture counter against cocina_sur.top offset 900 size 500x600 in cocina_sur
+  furniture kitchen_sink against cocina_sur.top offset 1450 size 600x600 in cocina_sur
+  furniture fridge against cocina_sur.top offset 2050 size 600x650 in cocina_sur
+  furniture bar_counter at (2950, 13850) size 1800x700 label "Isla" in cocina_sur
+
+  # Lavandería
+  furniture washer against lavanderia.bottom offset 550 size 600x600 in lavanderia
+
+  # Baño Sur
+  furniture shower in bano_sur anchor top-left flush size 900x900
+  furniture wc against bano_sur.left offset 1350 size 400x650 in bano_sur
+  furniture basin against bano_sur.bottom offset 500 size 550x450 in bano_sur
+
+  # Sala Sur
+  furniture sofa against sala_sur.right offset 950 size 1500x800 in sala_sur
+
+  # Dormitorio Sur
+  furniture wardrobe against dorm_sur.top offset 1350 size 2200x550 in dorm_sur
+  furniture double_bed against dorm_sur.left offset 2150 size 1500x2000 in dorm_sur
+
+  # ==================== CUADROS, NOTAS Y MEMBRETE ====================
+  schedule rooms net
+  legend
+
+  notes "Dimensiones exteriores: 5.00 m x 21.00 m (incluye Balcón Norte de 1.20 m)."
+        "Muros exteriores: 15 cm | Tabiques interiores: 10 cm | Altura libre: 2.60 m."
+        "Digitalización base adaptada desde plano original 5.30 x 21.00 m."
+
+  title {
+    project "Planta Alta (5 x 21 m)"
+    drawn_by "ArchLang + Antigravity"
+    date "2026-12-07"
+    number "A-01"
+    revision "Rev 1"
+  }
+}

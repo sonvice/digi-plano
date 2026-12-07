@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digi-Plano — Planta Alta 2D & 3D (5.00 × 21.00 m)</title>
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    header {
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .left-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .title { font-weight: 700; font-size: 15px; }
+    .badge {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .version-tabs {
+      display: flex;
+      gap: 6px;
+      background: #0f172a;
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .version-tabs button {
+      border: none;
+      background: transparent;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .version-tabs button.active {
+      background: rgba(56, 189, 248, 0.22);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    button, a.btn {
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    button:hover, a.btn:hover {
+      border-color: var(--accent);
+      background: #172554;
+    }
+    button.active {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.2);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    button.mode-3d.active {
+      border-color: #a855f7;
+      background: rgba(168, 85, 247, 0.22);
+      color: #d8b4fe;
+    }
+    .status {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      display: inline-block;
+    }
+    main {
+      flex: 1;
+      display: flex;
+      overflow: hidden;
+      position: relative;
+    }
+    .pane {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      background: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pane.original {
+      border-right: 2px solid var(--border);
+      background: #1e293b;
+      display: none;
+    }
+    .pane.original.visible { display: flex; }
+    .pane iframe { width: 100%; height: 100%; border: none; }
+    #view-3d-pane {
+      display: none;
+      width: 100%;
+      height: 100%;
+      background: #0f172a;
+    }
+    #view-3d-pane.visible { display: block; }
+    #canvas-wrap {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      cursor: grab;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #canvas-wrap.hidden { display: none; }
+    #canvas-wrap:active { cursor: grabbing; }
+    #svg-container {
+      transform-origin: center center;
+      transition: transform 0.05s linear;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #svg-container svg {
+      display: block;
+      height: 88vh;
+      width: auto;
+      max-width: 92vw;
+      user-select: none;
+    }
+    .hover-zone {
+      fill: transparent;
+      stroke: transparent;
+      cursor: pointer;
+      transition: fill 0.12s, stroke 0.12s;
+    }
+    .hover-zone:hover {
+      fill: rgba(56, 189, 248, 0.16);
+      stroke: #0284c7;
+      stroke-width: 40;
+    }
+    #tooltip {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      display: none;
+      background: rgba(15, 23, 42, 0.96);
+      color: #f8fafc;
+      border: 1px solid #38bdf8;
+      border-radius: 10px;
+      padding: 10px 13px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+      max-width: 310px;
+    }
+    #tooltip .tt-title {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: #38bdf8;
+      margin-bottom: 4px;
+      border-bottom: 1px solid #334155;
+      padding-bottom: 4px;
+    }
+    #tooltip .tt-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    #tooltip .tt-label { color: #94a3b8; }
+    #tooltip .tt-val { font-weight: 600; color: #f8fafc; text-align: right; }
+    #tooltip .tt-sub {
+      margin-top: 5px;
+      padding-top: 5px;
+      border-top: 1px dashed #334155;
+      font-size: 11.5px;
+      color: #cbd5e1;
+    }
+    .hint {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--muted);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="left-bar">
+      <span class="title">Digi-Plano</span>
+      <span class="badge">5.00 × 21.00 m</span>
+      <div class="version-tabs" id="version-tabs"></div>
+      <span class="status"><span class="dot"></span><span id="sync-status">Listo</span></span>
+    </div>
+    <div class="controls">
+      <button id="btn-2d" class="active" onclick="setMode('2d')">Vista 2D</button>
+      <button id="btn-3d" class="mode-3d" onclick="setMode('3d')">Vista 3D</button>
+      <button id="btn-tooltips" class="active" onclick="toggleTooltips()">Tooltips m/cm</button>
+      <button id="btn-compare" onclick="toggleCompare()">PDF Original</button>
+      <span id="zoom-controls">
+        <button onclick="zoom(1.2)">+ Zoom</button>
+        <button onclick="zoom(0.8)">− Zoom</button>
+        <button onclick="resetView()">Reset</button>
+      </span>
+      <a id="dl-pdf" class="btn" download>PDF</a>
+      <a id="dl-dxf" class="btn" download>DXF</a>
+      <a id="dl-svg" class="btn" download>SVG</a>
+      <a id="dl-glb" class="btn" download>3D (.glb)</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="pane original" id="orig-pane">
+      <iframe src="./2023_04_06%2013_50-planta-alta.pdf"></iframe>
+    </div>
+    <div class="pane">
+      <div id="canvas-wrap">
+        <div id="svg-container"></div>
+      </div>
+      <div id="view-3d-pane">
+        <iframe id="iframe-3d"></iframe>
+      </div>
+      <div class="hint" id="hint-text">Pasa el ratón sobre ambientes, puertas o ventanas para ver medidas en m y cm · Rueda: zoom</div>
+    </div>
+  </main>
+
+  <div id="tooltip"></div>
+
+  <script>
+    let versions = [];
+    let currentId = null;
+    let mode = '2d';
+    let tooltipsEnabled = true;
+    let isLocalServer = false;
+    let scale = 1, panX = 0, panY = 0, dragging = false, startX = 0, startY = 0;
+    let lastMod = null;
+
+    const wrap = document.getElementById('canvas-wrap');
+    const container = document.getElementById('svg-container');
+    const view3dPane = document.getElementById('view-3d-pane');
+    const iframe3d = document.getElementById('iframe-3d');
+    const statusEl = document.getElementById('sync-status');
+    const hintText = document.getElementById('hint-text');
+    const tooltip = document.getElementById('tooltip');
+
+    const KIND_ES = {
+      hinged: 'Puerta batiente',
+      glazed_sliding: 'Corrediza acristalada',
+      sliding: 'Corrediza',
+      tilt: 'Ventana basculante (alta)',
+      fixed: 'Paño fijo',
+      casement: 'Ventana abatible',
+      balcony: 'Balcón exterior'
+    };
+
+    function fmtM(mm) { return (mm / 1000).toFixed(2) + ' m'; }
+    function fmtCm(mm) { return Math.round(mm / 10) + ' cm'; }
+    function fmtBoth(mm) { return `${fmtM(mm)} (${fmtCm(mm)})`; }
+
+    function showTooltip(e, html) {
+      if (!tooltipsEnabled || dragging) return;
+      tooltip.innerHTML = html;
+      tooltip.style.display = 'block';
+      moveTooltip(e);
+    }
+    function moveTooltip(e) {
+      if (tooltip.style.display !== 'block') return;
+      const pad = 14;
+      let left = e.clientX + pad;
+      let top = e.clientY + pad;
+      if (left + tooltip.offsetWidth > window.innerWidth - 10) {
+        left = e.clientX - tooltip.offsetWidth - pad;
+      }
+      if (top + tooltip.offsetHeight > window.innerHeight - 10) {
+        top = e.clientY - tooltip.offsetHeight - pad;
+      }
+      tooltip.style.left = left + 'px';
+      tooltip.style.top = top + 'px';
+    }
+    function hideTooltip() { tooltip.style.display = 'none'; }
+
+    function toggleTooltips() {
+      tooltipsEnabled = !tooltipsEnabled;
+      document.getElementById('btn-tooltips').classList.toggle('active', tooltipsEnabled);
+      const layer = container.querySelector('#interactive-tooltips');
+      if (layer) layer.style.display = tooltipsEnabled ? 'inline' : 'none';
+      if (!tooltipsEnabled) hideTooltip();
+    }
+
+    function applyTransform() {
+      container.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
+    }
+    function zoom(factor) {
+      scale = Math.min(8, Math.max(0.3, scale * factor));
+      applyTransform();
+    }
+    function resetView() { scale = 1; panX = 0; panY = 0; applyTransform(); }
+    function toggleCompare() {
+      const p = document.getElementById('orig-pane');
+      const b = document.getElementById('btn-compare');
+      p.classList.toggle('visible');
+      b.classList.toggle('active');
+    }
+
+    function setMode(newMode) {
+      mode = newMode;
+      hideTooltip();
+      document.getElementById('btn-2d').classList.toggle('active', mode === '2d');
+      document.getElementById('btn-3d').classList.toggle('active', mode === '3d');
+      document.getElementById('zoom-controls').style.display = mode === '2d' ? 'inline' : 'none';
+      document.getElementById('btn-tooltips').style.display = mode === '2d' ? 'inline-block' : 'none';
+      if (mode === '2d') {
+        wrap.classList.remove('hidden');
+        view3dPane.classList.remove('visible');
+        hintText.textContent = 'Pasa el ratón sobre ambientes, puertas o ventanas para ver medidas en m y cm · Rueda: zoom';
+      } else {
+        wrap.classList.add('hidden');
+        view3dPane.classList.add('visible');
+        if (currentId) iframe3d.src = `./${currentId}-3d.html?t=${Date.now()}`;
+        hintText.textContent = 'Vista 3D interactiva: arrastra para orbitar · rueda para zoom';
+      }
+    }
+
+    function attachTooltips(svgEl, desc) {
+      const ns = 'http://www.w3.org/2000/svg';
+      const g = document.createElementNS(ns, 'g');
+      g.setAttribute('id', 'interactive-tooltips');
+      g.style.display = tooltipsEnabled ? 'inline' : 'none';
+
+      const roomMap = {};
+      (desc.rooms || []).forEach(r => { roomMap[r.id] = r; });
+
+      (desc.rooms || []).forEach(r => {
+        const b = r.bbox;
+        if (!b) return;
+        const rect = document.createElementNS(ns, 'rect');
+        rect.setAttribute('x', b.x);
+        rect.setAttribute('y', b.y);
+        rect.setAttribute('width', b.w);
+        rect.setAttribute('height', b.h);
+        rect.setAttribute('class', 'hover-zone');
+
+        const leftWall = b.x === 0 ? 75 : 50;
+        const rightWall = (b.x + b.w >= 4850) ? 75 : 50;
+        const topWall = b.y <= 1275 ? 75 : 50;
+        const botWall = (b.y + b.h >= 20925) ? 75 : 50;
+        const clearW = b.w - leftWall - rightWall;
+        const clearH = b.h - topWall - botWall;
+
+        const html = `
+          <div class="tt-title">${r.label || r.id}</div>
+          <div class="tt-row"><span class="tt-label">A ejes (ancho × largo):</span><span class="tt-val">${fmtM(b.w)} × ${fmtM(b.h)}</span></div>
+          <div class="tt-row"><span class="tt-label">En centímetros:</span><span class="tt-val">${fmtCm(b.w)} × ${fmtCm(b.h)}</span></div>
+          <div class="tt-row"><span class="tt-label">Luz libre interior:</span><span class="tt-val">${fmtM(clearW)} × ${fmtM(clearH)}</span></div>
+          <div class="tt-row"><span class="tt-label">Superficie útil:</span><span class="tt-val">${r.net_area_m2 ?? r.area_m2} m²</span></div>
+          <div class="tt-sub">Área a ejes: ${r.area_m2} m² · Altura libre: 2.60 m (260 cm)</div>
+        `;
+        rect.addEventListener('mouseenter', e => showTooltip(e, html));
+        rect.addEventListener('mousemove', moveTooltip);
+        rect.addEventListener('mouseleave', hideTooltip);
+        g.appendChild(rect);
+      });
+
+      (desc.outdoor || []).forEach(o => {
+        const b = o.bbox;
+        if (!b) return;
+        const rect = document.createElementNS(ns, 'rect');
+        rect.setAttribute('x', b.x);
+        rect.setAttribute('y', b.y);
+        rect.setAttribute('width', b.w);
+        rect.setAttribute('height', b.h);
+        rect.setAttribute('class', 'hover-zone');
+        const html = `
+          <div class="tt-title">${o.label || o.id}</div>
+          <div class="tt-row"><span class="tt-label">Medidas exteriores:</span><span class="tt-val">${fmtM(b.w)} × ${fmtM(b.h)}</span></div>
+          <div class="tt-row"><span class="tt-label">En centímetros:</span><span class="tt-val">${fmtCm(b.w)} × ${fmtCm(b.h)}</span></div>
+          <div class="tt-row"><span class="tt-label">Superficie:</span><span class="tt-val">${o.area_m2} m²</span></div>
+          <div class="tt-sub">Baranda perimetral h = 1.00 m (100 cm)</div>
+        `;
+        rect.addEventListener('mouseenter', e => showTooltip(e, html));
+        rect.addEventListener('mousemove', moveTooltip);
+        rect.addEventListener('mouseleave', hideTooltip);
+        g.appendChild(rect);
+      });
+
+      const doorLayer = svgEl.querySelector('#A-DOOR');
+      if (doorLayer && desc.doors) {
+        Array.from(doorLayer.children).forEach((el, i) => {
+          const d = desc.doors[i];
+          if (!d) return;
+          el.style.cursor = 'pointer';
+          const between = (d.between || []).map(id => roomMap[id]?.label || id).join(' ↔ ');
+          const html = `
+            <div class="tt-title">${KIND_ES[d.kind] || d.kind}</div>
+            <div class="tt-row"><span class="tt-label">Ancho de vano:</span><span class="tt-val">${fmtBoth(d.width)}</span></div>
+            <div class="tt-row"><span class="tt-label">Alto (dintel):</span><span class="tt-val">${fmtBoth(d.head || 2100)}</span></div>
+            <div class="tt-sub">Conecta: ${between}</div>
+          `;
+          el.addEventListener('mouseenter', e => showTooltip(e, html));
+          el.addEventListener('mousemove', moveTooltip);
+          el.addEventListener('mouseleave', hideTooltip);
+        });
+      }
+
+      const winLayer = svgEl.querySelector('#A-GLAZ');
+      if (winLayer && desc.windows) {
+        Array.from(winLayer.children).forEach((el, i) => {
+          const w = desc.windows[i];
+          if (!w) return;
+          el.style.cursor = 'pointer';
+          const sill = w.sill ?? 900;
+          const head = w.head ?? 2100;
+          const winH = head - sill;
+          const html = `
+            <div class="tt-title">${KIND_ES[w.kind] || 'Ventana'}</div>
+            <div class="tt-row"><span class="tt-label">Ancho:</span><span class="tt-val">${fmtBoth(w.width)}</span></div>
+            <div class="tt-row"><span class="tt-label">Alto de hoja:</span><span class="tt-val">${fmtBoth(winH)}</span></div>
+            <div class="tt-row"><span class="tt-label">Antepecho (desde piso):</span><span class="tt-val">${fmtBoth(sill)}</span></div>
+            <div class="tt-sub">Ambiente: ${roomMap[w.room]?.label || w.room} · Dintel: ${fmtM(head)}</div>
+          `;
+          el.addEventListener('mouseenter', e => showTooltip(e, html));
+          el.addEventListener('mousemove', moveTooltip);
+          el.addEventListener('mouseleave', hideTooltip);
+        });
+      }
+
+      const doorNode = svgEl.querySelector('#A-DOOR');
+      if (doorNode) svgEl.insertBefore(g, doorNode);
+      else svgEl.appendChild(g);
+    }
+
+    async function loadSvgAndTooltips(id) {
+      try {
+        const [svgRes, descRes] = await Promise.all([
+          fetch(`./${id}.svg?t=${Date.now()}`, { cache: 'no-store' }),
+          fetch(`./${id}.describe.json?t=${Date.now()}`, { cache: 'no-store' })
+        ]);
+        const svgText = await svgRes.text();
+        container.innerHTML = svgText;
+        const svgEl = container.querySelector('svg');
+        if (svgEl && descRes.ok) {
+          const desc = await descRes.json();
+          attachTooltips(svgEl, desc);
+        }
+      } catch (e) {
+        statusEl.textContent = 'Error cargando SVG';
+      }
+    }
+
+    function selectVersion(id) {
+      currentId = id;
+      lastMod = null;
+      hideTooltip();
+      const v = versions.find(x => x.id === id);
+      document.querySelectorAll('#version-tabs button').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.id === id);
+      });
+      loadSvgAndTooltips(id);
+      document.getElementById('dl-pdf').href = `./${id}.pdf`;
+      document.getElementById('dl-dxf').href = `./${id}.dxf`;
+      document.getElementById('dl-svg').href = `./${id}.svg`;
+      document.getElementById('dl-glb').href = `./${id}.glb`;
+      document.getElementById('btn-3d').style.display = (v && v.has_3d_html) ? 'inline-block' : 'none';
+      document.getElementById('dl-glb').style.display = (v && v.has_glb) ? 'inline-block' : 'none';
+      if (mode === '3d' && v && v.has_3d_html) {
+        iframe3d.src = `./${id}-3d.html?t=${Date.now()}`;
+      }
+    }
+
+    async function fetchVersionList() {
+      try {
+        const apiRes = await fetch('./api/versions', { cache: 'no-store' });
+        if (apiRes.ok) {
+          isLocalServer = true;
+          statusEl.textContent = 'En vivo';
+          return await apiRes.json();
+        }
+      } catch (_) {}
+      const staticRes = await fetch('./versions.json', { cache: 'no-store' });
+      isLocalServer = false;
+      statusEl.textContent = 'Online';
+      return await staticRes.json();
+    }
+
+    async function loadVersions() {
+      const list = await fetchVersionList();
+      const changed = JSON.stringify(list.map(x => x.id)) !== JSON.stringify(versions.map(x => x.id));
+      versions = list;
+      if (changed) {
+        const tabs = document.getElementById('version-tabs');
+        tabs.innerHTML = '';
+        versions.forEach((v) => {
+          const btn = document.createElement('button');
+          btn.dataset.id = v.id;
+          const m = v.id.match(/-v(\d+)$/);
+          if (v.id.endsWith('-original')) btn.textContent = 'Original';
+          else if (m) btn.textContent = `V${m[1]}`;
+          else btn.textContent = v.id;
+          btn.title = v.label;
+          btn.onclick = () => selectVersion(v.id);
+          tabs.appendChild(btn);
+        });
+        if (!currentId && versions.length > 0) selectVersion(versions[versions.length - 1].id);
+        else if (currentId) selectVersion(currentId);
+      }
+    }
+
+    wrap.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      zoom(e.deltaY < 0 ? 1.12 : 0.89);
+    }, { passive: false });
+
+    wrap.addEventListener('mousedown', (e) => {
+      dragging = true;
+      hideTooltip();
+      startX = e.clientX - panX;
+      startY = e.clientY - panY;
+    });
+    window.addEventListener('mousemove', (e) => {
+      if (!dragging) return;
+      panX = e.clientX - startX;
+      panY = e.clientY - startY;
+      applyTransform();
+    });
+    window.addEventListener('mouseup', () => dragging = false);
+
+    async function checkUpdate() {
+      if (!currentId || !isLocalServer) return;
+      try {
+        await loadVersions();
+        const res = await fetch(`./${currentId}.svg`, { method: 'HEAD', cache: 'no-store' });
+        const mod = res.headers.get('Last-Modified') || res.headers.get('ETag');
+        if (lastMod && mod && mod !== lastMod) {
+          loadSvgAndTooltips(currentId);
+          if (mode === '3d') iframe3d.src = `./${currentId}-3d.html?t=${Date.now()}`;
+          statusEl.textContent = 'Actualizado ' + new Date().toLocaleTimeString();
+        }
+        lastMod = mod;
+      } catch (e) {
+        statusEl.textContent = 'Desconectado';
+      }
+    }
+
+    loadVersions();
+    setInterval(checkUpdate, 2000);
+  </script>
+</body>
+</html>

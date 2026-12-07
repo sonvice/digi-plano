@@ -1,0 +1,42 @@
+[
+  {
+    "id": "planta-alta-original",
+    "label": "Planta Alta — 5.00 x 21.00 m",
+    "has_svg": true,
+    "has_pdf": true,
+    "has_dxf": true,
+    "has_png": true,
+    "has_glb": true,
+    "has_3d_html": true
+  },
+  {
+    "id": "planta-alta-v1",
+    "label": "Planta Alta V2 — Mejorada (5 x 21 m)",
+    "has_svg": true,
+    "has_pdf": true,
+    "has_dxf": true,
+    "has_png": true,
+    "has_glb": true,
+    "has_3d_html": true
+  },
+  {
+    "id": "planta-alta-v2",
+    "label": "Planta Alta V2 — Rediseño Arquitectónico (5.00 x 21.00 m)",
+    "has_svg": true,
+    "has_pdf": true,
+    "has_dxf": true,
+    "has_png": true,
+    "has_glb": true,
+    "has_3d_html": true
+  },
+  {
+    "id": "planta-alta-v3",
+    "label": "Planta Alta V3 — Con Lavandería Norte (5.00 x 21.00 m)",
+    "has_svg": true,
+    "has_pdf": true,
+    "has_dxf": true,
+    "has_png": true,
+    "has_glb": true,
+    "has_3d_html": true
+  }
+]
