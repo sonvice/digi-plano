@@ -38,6 +38,7 @@ Las versiones se nombran secuencialmente y el visor (`visor.py`) las detecta y o
 | **V1** | `planta-alta-v1.arch` | Primera mejora: Baño N abre directo a Sala N + Dormitorio N optimizado al balcón. |
 | **V2** | `planta-alta-v2.arch` | Rediseño arquitectónico: distribuidor privado (`Dist. N` / `Dist. S`) junto a cada dormitorio, Sala S a ancho completo (`4.85 m`), Baño S con ventana natural, hueco de escalera (`void`) correcto para Planta Alta y plano limpio sin etiquetas circulares `D01/W01`. |
 | **V3** | `planta-alta-v3.arch` | Basada en V2 + **Lavandería Norte (`Lav. N`, `1.15 × 1.25 m`)** pegada al muro oeste, espalda con espalda al fregadero de `Cocina N` para compartir toma de agua y desagüe. |
+| **V4** | `planta-alta-v4.arch` | Basada en V3 + mejoras de accesibilidad y obra (`archlang-review-plan` + `archlang-export`): puertas de baños/lavanderías ampliadas a `85 cm`, corrediza de balcón a `200 cm` (`94 cm` libres), paso en Dormitorio N optimizado, PDF A1 escala 1:50 para obra (`-obra-1-50.pdf`), PNG HD (`-s 2`) y cómputo métrico CSV (`-materiales.csv`). |
 
 Al crear una nueva versión, seguir el patrón `planta-alta-v<N>.arch` (ej. `planta-alta-v4.arch`) y generar todos sus artefactos con el mismo prefijo (`planta-alta-v<N>.{svg,png,pdf,dxf,glb,describe.json}` y `planta-alta-v<N>-3d.html`).
 
