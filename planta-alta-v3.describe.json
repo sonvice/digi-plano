@@ -1,0 +1,2514 @@
+{
+  "ok": true,
+  "plan": "Planta Alta V3 — Eléctrico y A/C (5.00 x 21.00 m)",
+  "caption": "\"Planta Alta V3 — Eléctrico y A/C (5.00 x 21.00 m)\" — a 14-room floor plan, 98.71 m² total: Baño Fondo (3.05 m²), Dist. N (1.74 m²), Dormitorio Fondo (11.22 m²), Sala Fondo (16.75 m²), Lav. N (1.44 m²), Cocina Fondo (12.85 m²), Hall (5.82 m²), Baja P.B. (2.01 m²), and 6 more; 9 doors, 9 windows, entrance via d_frente.",
+  "units": "mm",
+  "scale": "1:100",
+  "sheet": {
+    "paper": "A3",
+    "orientation": "portrait",
+    "scale_denominator": 100,
+    "scale_auto": false,
+    "fits": true
+  },
+  "bbox": {
+    "w": 4850,
+    "h": 20350
+  },
+  "bbox_outer": {
+    "w": 5000,
+    "h": 20500
+  },
+  "rooms": [
+    {
+      "id": "bano_norte",
+      "label": "Baño Fondo",
+      "uses": [
+        "bath"
+      ],
+      "room_type": "Bathroom",
+      "area_m2": 3.05,
+      "net_area_m2": 2.62,
+      "bbox": {
+        "x": 0,
+        "y": 75,
+        "w": 1450,
+        "h": 2100
+      },
+      "floor_polygon": [
+        {
+          "x": 0,
+          "y": 75
+        },
+        {
+          "x": 1450,
+          "y": 75
+        },
+        {
+          "x": 1450,
+          "y": 2175
+        },
+        {
+          "x": 0,
+          "y": 2175
+        }
+      ],
+      "adjacent": [
+        "dist_norte",
+        "dorm_norte"
+      ]
+    },
+    {
+      "id": "dist_norte",
+      "label": "Dist. N",
+      "uses": [
+        "hall"
+      ],
+      "room_type": "Entrance",
+      "area_m2": 1.74,
+      "net_area_m2": 1.46,
+      "bbox": {
+        "x": 0,
+        "y": 2175,
+        "w": 1450,
+        "h": 1200
+      },
+      "floor_polygon": [
+        {
+          "x": 0,
+          "y": 2175
+        },
+        {
+          "x": 1450,
+          "y": 2175
+        },
+        {
+          "x": 1450,
+          "y": 3375
+        },
+        {
+          "x": 0,
+          "y": 3375
+        }
+      ],
+      "adjacent": [
+        "bano_norte",
+        "dorm_norte",
+        "sala_norte"
+      ]
+    },
+    {
+      "id": "dorm_norte",
+      "label": "Dormitorio Fondo",
+      "uses": [
+        "bedroom"
+      ],
+      "room_type": "MasterRoom",
+      "area_m2": 11.22,
+      "net_area_m2": 10.4,
+      "bbox": {
+        "x": 1450,
+        "y": 75,
+        "w": 3400,
+        "h": 3300
+      },
+      "floor_polygon": [
+        {
+          "x": 1450,
+          "y": 75
+        },
+        {
+          "x": 4850,
+          "y": 75
+        },
+        {
+          "x": 4850,
+          "y": 3375
+        },
+        {
+          "x": 1450,
+          "y": 3375
+        }
+      ],
+      "adjacent": [
+        "bano_norte",
+        "dist_norte",
+        "sala_norte"
+      ]
+    },
+    {
+      "id": "sala_norte",
+      "label": "Sala Fondo",
+      "uses": [
+        "living"
+      ],
+      "room_type": "LivingRoom",
+      "area_m2": 16.75,
+      "net_area_m2": 15.75,
+      "bbox": {
+        "x": 0,
+        "y": 3375,
+        "w": 4850,
+        "h": 3750
+      },
+      "floor_polygon": [
+        {
+          "x": 0,
+          "y": 3375
+        },
+        {
+          "x": 4850,
+          "y": 3375
+        },
+        {
+          "x": 4850,
+          "y": 7125
+        },
+        {
+          "x": 1150,
+          "y": 7125
+        },
+        {
+          "x": 1150,
+          "y": 5875
+        },
+        {
+          "x": 0,
+          "y": 5875
+        }
+      ],
+      "adjacent": [
+        "dist_norte",
+        "dorm_norte",
+        "lav_norte",
+        "cocina_norte"
+      ]
+    },
+    {
+      "id": "lav_norte",
+      "label": "Lav. N",
+      "uses": [
+        "utility"
+      ],
+      "room_type": "Storage",
+      "area_m2": 1.44,
+      "net_area_m2": 1.18,
+      "bbox": {
+        "x": 0,
+        "y": 5875,
+        "w": 1150,
+        "h": 1250
+      },
+      "floor_polygon": [
+        {
+          "x": 0,
+          "y": 5875
+        },
+        {
+          "x": 1150,
+          "y": 5875
+        },
+        {
+          "x": 1150,
+          "y": 7125
+        },
+        {
+          "x": 0,
+          "y": 7125
+        }
+      ],
+      "adjacent": [
+        "sala_norte",
+        "cocina_norte"
+      ]
+    },
+    {
+      "id": "cocina_norte",
+      "label": "Cocina Fondo",
+      "uses": [
+        "kitchen"
+      ],
+      "room_type": "Kitchen",
+      "area_m2": 12.85,
+      "net_area_m2": 11.99,
+      "bbox": {
+        "x": 0,
+        "y": 7125,
+        "w": 4850,
+        "h": 2650
+      },
+      "floor_polygon": [
+        {
+          "x": 0,
+          "y": 7125
+        },
+        {
+          "x": 4850,
+          "y": 7125
+        },
+        {
+          "x": 4850,
+          "y": 9775
+        },
+        {
+          "x": 0,
+          "y": 9775
+        }
+      ],
+      "adjacent": [
+        "sala_norte",
+        "lav_norte",
+        "hall"
+      ]
+    },
+    {
+      "id": "hall",
+      "label": "Hall",
+      "uses": [
+        "hall"
+      ],
+      "room_type": "Entrance",
+      "area_m2": 5.82,
+      "net_area_m2": 5.17,
+      "bbox": {
+        "x": 0,
+        "y": 9775,
+        "w": 4850,
+        "h": 1200
+      },
+      "floor_polygon": [
+        {
+          "x": 0,
+          "y": 9775
+        },
+        {
+          "x": 4850,
+          "y": 9775
+        },
+        {
+          "x": 4850,
+          "y": 10975
+        },
+        {
+          "x": 0,
+          "y": 10975
+        }
+      ],
+      "adjacent": [
+        "cocina_norte",
+        "caja_escalera",
+        "cocina_sur"
+      ]
+    },
+    {
+      "id": "caja_escalera",
+      "label": "Baja P.B.",
+      "uses": [
+        "circulation"
+      ],
+      "room_type": "Entrance",
+      "area_m2": 2.01,
+      "net_area_m2": 1.69,
+      "bbox": {
+        "x": 0,
+        "y": 10975,
+        "w": 1150,
+        "h": 1750
+      },
+      "floor_polygon": [
+        {
+          "x": 0,
+          "y": 10975
+        },
+        {
+          "x": 1150,
+          "y": 10975
+        },
+        {
+          "x": 1150,
+          "y": 12725
+        },
+        {
+          "x": 0,
+          "y": 12725
+        }
+      ],
+      "adjacent": [
+        "hall",
+        "lavanderia",
+        "cocina_sur"
+      ]
+    },
+    {
+      "id": "lavanderia",
+      "label": "Lav. S",
+      "uses": [
+        "utility"
+      ],
+      "room_type": "Storage",
+      "area_m2": 1.44,
+      "net_area_m2": 1.18,
+      "bbox": {
+        "x": 0,
+        "y": 12725,
+        "w": 1150,
+        "h": 1250
+      },
+      "floor_polygon": [
+        {
+          "x": 0,
+          "y": 12725
+        },
+        {
+          "x": 1150,
+          "y": 12725
+        },
+        {
+          "x": 1150,
+          "y": 13975
+        },
+        {
+          "x": 0,
+          "y": 13975
+        }
+      ],
+      "adjacent": [
+        "caja_escalera",
+        "cocina_sur",
+        "sala_sur"
+      ]
+    },
+    {
+      "id": "cocina_sur",
+      "label": "Cocina Frente",
+      "uses": [
+        "kitchen"
+      ],
+      "room_type": "Kitchen",
+      "area_m2": 11.1,
+      "net_area_m2": 10.37,
+      "bbox": {
+        "x": 1150,
+        "y": 10975,
+        "w": 3700,
+        "h": 3000
+      },
+      "floor_polygon": [
+        {
+          "x": 1150,
+          "y": 10975
+        },
+        {
+          "x": 4850,
+          "y": 10975
+        },
+        {
+          "x": 4850,
+          "y": 13975
+        },
+        {
+          "x": 1150,
+          "y": 13975
+        }
+      ],
+      "adjacent": [
+        "hall",
+        "caja_escalera",
+        "lavanderia",
+        "sala_sur"
+      ]
+    },
+    {
+      "id": "sala_sur",
+      "label": "Sala Frente",
+      "uses": [
+        "living"
+      ],
+      "room_type": "LivingRoom",
+      "area_m2": 11.1,
+      "net_area_m2": 10.2,
+      "bbox": {
+        "x": 0,
+        "y": 13975,
+        "w": 4850,
+        "h": 3200
+      },
+      "floor_polygon": [
+        {
+          "x": 0,
+          "y": 13975
+        },
+        {
+          "x": 4850,
+          "y": 13975
+        },
+        {
+          "x": 4850,
+          "y": 17175
+        },
+        {
+          "x": 2600,
+          "y": 17175
+        },
+        {
+          "x": 2600,
+          "y": 15975
+        },
+        {
+          "x": 1450,
+          "y": 15975
+        },
+        {
+          "x": 1450,
+          "y": 15075
+        },
+        {
+          "x": 0,
+          "y": 15075
+        }
+      ],
+      "adjacent": [
+        "lavanderia",
+        "cocina_sur",
+        "bano_sur",
+        "dist_sur",
+        "dorm_sur"
+      ]
+    },
+    {
+      "id": "bano_sur",
+      "label": "Baño Frente",
+      "uses": [
+        "bath"
+      ],
+      "room_type": "Bathroom",
+      "area_m2": 3.05,
+      "net_area_m2": 2.65,
+      "bbox": {
+        "x": 0,
+        "y": 15075,
+        "w": 1450,
+        "h": 2100
+      },
+      "floor_polygon": [
+        {
+          "x": 0,
+          "y": 15075
+        },
+        {
+          "x": 1450,
+          "y": 15075
+        },
+        {
+          "x": 1450,
+          "y": 17175
+        },
+        {
+          "x": 0,
+          "y": 17175
+        }
+      ],
+      "adjacent": [
+        "sala_sur",
+        "dist_sur",
+        "dorm_sur"
+      ]
+    },
+    {
+      "id": "dist_sur",
+      "label": "Dist. S",
+      "uses": [
+        "hall"
+      ],
+      "room_type": "Entrance",
+      "area_m2": 1.38,
+      "net_area_m2": 1.16,
+      "bbox": {
+        "x": 1450,
+        "y": 15975,
+        "w": 1150,
+        "h": 1200
+      },
+      "floor_polygon": [
+        {
+          "x": 1450,
+          "y": 15975
+        },
+        {
+          "x": 2600,
+          "y": 15975
+        },
+        {
+          "x": 2600,
+          "y": 17175
+        },
+        {
+          "x": 1450,
+          "y": 17175
+        }
+      ],
+      "adjacent": [
+        "sala_sur",
+        "bano_sur",
+        "dorm_sur"
+      ]
+    },
+    {
+      "id": "dorm_sur",
+      "label": "Dormitorio Frente",
+      "uses": [
+        "bedroom"
+      ],
+      "room_type": "MasterRoom",
+      "area_m2": 15.76,
+      "net_area_m2": 14.69,
+      "bbox": {
+        "x": 0,
+        "y": 17175,
+        "w": 4850,
+        "h": 3250
+      },
+      "floor_polygon": [
+        {
+          "x": 0,
+          "y": 17175
+        },
+        {
+          "x": 4850,
+          "y": 17175
+        },
+        {
+          "x": 4850,
+          "y": 20425
+        },
+        {
+          "x": 0,
+          "y": 20425
+        }
+      ],
+      "adjacent": [
+        "sala_sur",
+        "bano_sur",
+        "dist_sur"
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "id": "d_bano_n",
+      "between": [
+        "bano_norte",
+        "dist_norte"
+      ],
+      "width": 775,
+      "relation": "between bano_norte and dist_norte at center",
+      "head": 2100,
+      "centreline_at": {
+        "x": 725,
+        "y": 2175
+      }
+    },
+    {
+      "id": "d_dorm_n",
+      "between": [
+        "dist_norte",
+        "dorm_norte"
+      ],
+      "width": 850,
+      "relation": "between dist_norte and dorm_norte at center",
+      "head": 2100,
+      "centreline_at": {
+        "x": 1450,
+        "y": 2775
+      }
+    },
+    {
+      "id": "d_lav_n",
+      "between": [
+        "sala_norte",
+        "lav_norte"
+      ],
+      "width": 800,
+      "relation": "between lav_norte and sala_norte at 625 from lav_norte.top",
+      "kind": "bifold",
+      "head": 2100,
+      "centreline_at": {
+        "x": 1150,
+        "y": 6500
+      }
+    },
+    {
+      "id": "d_entrada_n",
+      "between": [
+        "cocina_norte",
+        "hall"
+      ],
+      "width": 900,
+      "relation": "between hall and cocina_norte at 650 from hall.right",
+      "head": 2100,
+      "centreline_at": {
+        "x": 4200,
+        "y": 9775
+      }
+    },
+    {
+      "id": "d_entrada_s",
+      "between": [
+        "hall",
+        "cocina_sur"
+      ],
+      "width": 900,
+      "relation": "between hall and cocina_sur at 650 from hall.right",
+      "head": 2100,
+      "centreline_at": {
+        "x": 4200,
+        "y": 10975
+      }
+    },
+    {
+      "id": "d_lav",
+      "between": [
+        "lavanderia",
+        "cocina_sur"
+      ],
+      "width": 800,
+      "relation": "between lavanderia and cocina_sur at 625 from lavanderia.top",
+      "kind": "bifold",
+      "head": 2100,
+      "centreline_at": {
+        "x": 1150,
+        "y": 13350
+      }
+    },
+    {
+      "id": "d_bano_s",
+      "between": [
+        "bano_sur",
+        "dist_sur"
+      ],
+      "width": 775,
+      "relation": "between bano_sur and dist_sur at center",
+      "head": 2100,
+      "centreline_at": {
+        "x": 1450,
+        "y": 16575
+      }
+    },
+    {
+      "id": "d_dorm_s",
+      "between": [
+        "dist_sur",
+        "dorm_sur"
+      ],
+      "width": 800,
+      "relation": "between dist_sur and dorm_sur at center",
+      "head": 2100,
+      "centreline_at": {
+        "x": 2025,
+        "y": 17175
+      }
+    },
+    {
+      "id": "d_frente",
+      "between": [
+        "exterior",
+        "dorm_sur"
+      ],
+      "width": 1800,
+      "relation": "on dorm_sur.bottom at 1650 from dorm_sur.left",
+      "kind": "glazed_sliding",
+      "head": 2100
+    }
+  ],
+  "windows": [
+    {
+      "id": "w_bano_n",
+      "room": "bano_norte",
+      "width": 600,
+      "relation": "on bano_norte.top at center",
+      "kind": "tilt",
+      "facing": "N",
+      "sill": 1500,
+      "head": 2100
+    },
+    {
+      "id": "w_dorm_n_t",
+      "room": "dorm_norte",
+      "width": 1800,
+      "relation": "on dorm_norte.top at center",
+      "kind": "sliding",
+      "facing": "N",
+      "sill": 900,
+      "head": 2100
+    },
+    {
+      "id": "w_dorm_n_r",
+      "room": "dorm_norte",
+      "width": 1500,
+      "relation": "on dorm_norte.right at center",
+      "kind": "sliding",
+      "facing": "E",
+      "sill": 900,
+      "head": 2100
+    },
+    {
+      "id": "w_sala_n",
+      "room": "sala_norte",
+      "width": 2000,
+      "relation": "on sala_norte.right at center",
+      "kind": "sliding",
+      "facing": "E",
+      "sill": 900,
+      "head": 2100
+    },
+    {
+      "id": "w_cocina_n",
+      "room": "cocina_norte",
+      "width": 1400,
+      "relation": "on cocina_norte.right at center",
+      "kind": "sliding",
+      "facing": "E",
+      "sill": 1100,
+      "head": 2100
+    },
+    {
+      "id": "w_hall",
+      "room": "hall",
+      "width": 700,
+      "relation": "on hall.right at center",
+      "kind": "fixed",
+      "facing": "E",
+      "sill": 1200,
+      "head": 2100
+    },
+    {
+      "id": "w_cocina_s",
+      "room": "cocina_sur",
+      "width": 1600,
+      "relation": "on cocina_sur.right at center",
+      "kind": "sliding",
+      "facing": "E",
+      "sill": 1100,
+      "head": 2100
+    },
+    {
+      "id": "w_sala_s",
+      "room": "sala_sur",
+      "width": 1800,
+      "relation": "on sala_sur.right at center",
+      "kind": "sliding",
+      "facing": "E",
+      "sill": 900,
+      "head": 2100
+    },
+    {
+      "id": "w_dorm_s_r",
+      "room": "dorm_sur",
+      "width": 1500,
+      "relation": "on dorm_sur.right at center",
+      "kind": "sliding",
+      "facing": "E",
+      "sill": 900,
+      "head": 2100
+    }
+  ],
+  "openings": [
+    {
+      "id": "dist_norte|sala_norte:open",
+      "between": [
+        "dist_norte",
+        "sala_norte"
+      ],
+      "width": 1325,
+      "head": 2800
+    },
+    {
+      "id": "sala_norte|cocina_norte:open",
+      "between": [
+        "sala_norte",
+        "cocina_norte"
+      ],
+      "width": 3575,
+      "head": 2800
+    },
+    {
+      "id": "hall|caja_escalera:open",
+      "between": [
+        "hall",
+        "caja_escalera"
+      ],
+      "width": 1025,
+      "head": 2800
+    },
+    {
+      "id": "cocina_sur|sala_sur:open",
+      "between": [
+        "cocina_sur",
+        "sala_sur"
+      ],
+      "width": 3575,
+      "head": 2800
+    },
+    {
+      "id": "o_dist_s",
+      "between": [
+        "sala_sur",
+        "dist_sur"
+      ],
+      "width": 850,
+      "relation": "between sala_sur and dist_sur at 575 from dist_sur.left",
+      "head": 2800,
+      "centreline_at": {
+        "x": 2025,
+        "y": 15975
+      }
+    }
+  ],
+  "furniture": [
+    {
+      "id": "shower_1",
+      "category": "shower",
+      "room": "bano_norte"
+    },
+    {
+      "id": "wc_2",
+      "category": "wc",
+      "room": "bano_norte",
+      "rotate": 270,
+      "relation": "against bano_norte.left offset 1425"
+    },
+    {
+      "id": "basin_3",
+      "category": "basin",
+      "room": "bano_norte",
+      "rotate": 90,
+      "relation": "against bano_norte.right offset 1350"
+    },
+    {
+      "id": "double_bed_4",
+      "category": "double_bed",
+      "room": "dorm_norte",
+      "rotate": 270,
+      "relation": "against dorm_norte.left offset 1100"
+    },
+    {
+      "id": "wardrobe_5",
+      "category": "wardrobe",
+      "room": "dorm_norte",
+      "rotate": 180,
+      "relation": "against dorm_norte.bottom offset 2400"
+    },
+    {
+      "id": "wall_ac_6",
+      "category": "wall_ac",
+      "label": "A/C 12k",
+      "room": "dorm_norte",
+      "rotate": 90,
+      "relation": "against dorm_norte.right offset 550"
+    },
+    {
+      "id": "tv_unit_7",
+      "category": "tv_unit",
+      "room": "sala_norte",
+      "relation": "against sala_norte.top offset 3100"
+    },
+    {
+      "id": "sofa_l_8",
+      "category": "sofa_l",
+      "room": "sala_norte",
+      "rotate": 180
+    },
+    {
+      "id": "wall_ac_9",
+      "category": "wall_ac",
+      "label": "A/C 18k",
+      "room": "sala_norte",
+      "rotate": 90,
+      "relation": "against sala_norte.right offset 525"
+    },
+    {
+      "id": "washer_10",
+      "category": "washer",
+      "room": "lav_norte",
+      "rotate": 180,
+      "relation": "against lav_norte.bottom offset 325"
+    },
+    {
+      "id": "kitchen_sink_11",
+      "category": "kitchen_sink",
+      "room": "cocina_norte",
+      "rotate": 270,
+      "relation": "against cocina_norte.left offset 400"
+    },
+    {
+      "id": "stove_12",
+      "category": "stove",
+      "room": "cocina_norte",
+      "rotate": 270,
+      "relation": "against cocina_norte.left offset 1000"
+    },
+    {
+      "id": "counter_13",
+      "category": "counter",
+      "room": "cocina_norte",
+      "rotate": 270,
+      "relation": "against cocina_norte.left offset 1575"
+    },
+    {
+      "id": "fridge_14",
+      "category": "fridge",
+      "room": "cocina_norte",
+      "rotate": 270,
+      "relation": "against cocina_norte.left offset 2200"
+    },
+    {
+      "id": "bar_counter_15",
+      "category": "bar_counter",
+      "label": "Isla",
+      "room": "cocina_norte",
+      "rotate": 90
+    },
+    {
+      "id": "stove_16",
+      "category": "stove",
+      "room": "cocina_sur",
+      "relation": "against cocina_sur.top offset 350"
+    },
+    {
+      "id": "counter_17",
+      "category": "counter",
+      "room": "cocina_sur",
+      "relation": "against cocina_sur.top offset 900"
+    },
+    {
+      "id": "kitchen_sink_18",
+      "category": "kitchen_sink",
+      "room": "cocina_sur",
+      "relation": "against cocina_sur.top offset 1450"
+    },
+    {
+      "id": "fridge_19",
+      "category": "fridge",
+      "room": "cocina_sur",
+      "relation": "against cocina_sur.top offset 2050"
+    },
+    {
+      "id": "bar_counter_20",
+      "category": "bar_counter",
+      "label": "Isla",
+      "room": "cocina_sur"
+    },
+    {
+      "id": "washer_21",
+      "category": "washer",
+      "room": "lavanderia",
+      "rotate": 180,
+      "relation": "against lavanderia.bottom offset 325"
+    },
+    {
+      "id": "sofa_22",
+      "category": "sofa",
+      "room": "sala_sur",
+      "rotate": 90,
+      "relation": "against sala_sur.right offset 1350"
+    },
+    {
+      "id": "tv_unit_23",
+      "category": "tv_unit",
+      "room": "sala_sur",
+      "rotate": 180,
+      "relation": "against sala_sur.bottom offset 1100"
+    },
+    {
+      "id": "wall_ac_24",
+      "category": "wall_ac",
+      "label": "A/C 18k",
+      "room": "sala_sur",
+      "rotate": 90,
+      "relation": "against sala_sur.right offset 425"
+    },
+    {
+      "id": "shower_25",
+      "category": "shower",
+      "room": "bano_sur"
+    },
+    {
+      "id": "wc_26",
+      "category": "wc",
+      "room": "bano_sur",
+      "rotate": 270,
+      "relation": "against bano_sur.left offset 1425"
+    },
+    {
+      "id": "basin_27",
+      "category": "basin",
+      "room": "bano_sur",
+      "rotate": 90,
+      "relation": "against bano_sur.right offset 550"
+    },
+    {
+      "id": "double_bed_28",
+      "category": "double_bed",
+      "room": "dorm_sur",
+      "rotate": 270,
+      "relation": "against dorm_sur.left offset 1750"
+    },
+    {
+      "id": "wardrobe_29",
+      "category": "wardrobe",
+      "room": "dorm_sur",
+      "rotate": 180,
+      "relation": "against dorm_sur.bottom offset 3850"
+    },
+    {
+      "id": "wall_ac_30",
+      "category": "wall_ac",
+      "label": "A/C 12k",
+      "room": "dorm_sur",
+      "rotate": 90,
+      "relation": "against dorm_sur.right offset 500"
+    }
+  ],
+  "voids": [
+    {
+      "id": "hueco_escalera",
+      "at": {
+        "x": 75,
+        "y": 9825
+      },
+      "size": {
+        "w": 3250,
+        "h": 2850
+      },
+      "room": "hall",
+      "polygon": [
+        {
+          "x": 75,
+          "y": 9825
+        },
+        {
+          "x": 3325,
+          "y": 9825
+        },
+        {
+          "x": 3325,
+          "y": 10925
+        },
+        {
+          "x": 1100,
+          "y": 10925
+        },
+        {
+          "x": 1100,
+          "y": 12675
+        },
+        {
+          "x": 75,
+          "y": 12675
+        }
+      ],
+      "area_m2": 5.37,
+      "rail": [
+        0,
+        2,
+        3
+      ]
+    }
+  ],
+  "outdoor": [
+    {
+      "id": "retiro_frontal",
+      "kind": "balcony",
+      "label": "Retiro Frontal (Calle)",
+      "area_m2": 2.5,
+      "bbox": {
+        "x": -75,
+        "y": 20500,
+        "w": 5000,
+        "h": 500
+      },
+      "rail": [
+        "bottom",
+        "left",
+        "right"
+      ]
+    }
+  ],
+  "derived_walls": [
+    {
+      "from": "rooms",
+      "name": "exterior"
+    },
+    {
+      "from": "rooms",
+      "name": "bano_norte|dist_norte",
+      "between": [
+        "bano_norte",
+        "dist_norte"
+      ]
+    },
+    {
+      "from": "rooms",
+      "name": "bano_norte|dorm_norte",
+      "between": [
+        "bano_norte",
+        "dorm_norte"
+      ]
+    },
+    {
+      "from": "rooms",
+      "name": "dist_norte|dorm_norte",
+      "between": [
+        "dist_norte",
+        "dorm_norte"
+      ]
+    },
+    {
+      "from": "rooms",
+      "name": "dist_norte|sala_norte",
+      "between": [
+        "dist_norte",
+        "sala_norte"
+      ]
+    },
+    {
+      "from": "rooms",
+      "name": "dorm_norte|sala_norte",
+      "between": [
+        "dorm_norte",
+        "sala_norte"
+      ]
+    },
+    {
+      "from": "rooms",
+      "name": "sala_norte|lav_norte",
+      "between": [
+        "sala_norte",
+        "lav_norte"
+      ]
+    },
+    {
+      "from": "rooms",
+      "name": "sala_norte|lav_norte#2",
+      "between": [
+        "sala_norte",
+        "lav_norte"
+      ]
+    },
+    {
+      "from": "rooms",
+      "name": "sala_norte|cocina_norte",
+      "between": [
+        "sala_norte",
+        "cocina_norte"
+      ]
+    },
+    {
+      "from": "rooms",
+      "name": "lav_norte|cocina_norte",
+      "between": [
+        "lav_norte",
+        "cocina_norte"
+      ]
+    },
+    {
+      "from": "rooms",
+      "name": "cocina_norte|hall",
+      "between": [
+        "cocina_norte",
+        "hall"
+      ]
+    },
+    {
+      "from": "rooms",
+      "name": "hall|caja_escalera",
+      "between": [
+        "hall",
+        "caja_escalera"
+      ]
+    },
+    {
+      "from": "rooms",
+      "name": "hall|cocina_sur",
+      "between": [
+        "hall",
+        "cocina_sur"
+      ]
+    },
+    {
+      "from": "rooms",
+      "name": "caja_escalera|lavanderia",
+      "between": [
+        "caja_escalera",
+        "lavanderia"
+      ]
+    },
+    {
+      "from": "rooms",
+      "name": "caja_escalera|cocina_sur",
+      "between": [
+        "caja_escalera",
+        "cocina_sur"
+      ]
+    },
+    {
+      "from": "rooms",
+      "name": "lavanderia|cocina_sur",
+      "between": [
+        "lavanderia",
+        "cocina_sur"
+      ]
+    },
+    {
+      "from": "rooms",
+      "name": "lavanderia|sala_sur",
+      "between": [
+        "lavanderia",
+        "sala_sur"
+      ]
+    },
+    {
+      "from": "rooms",
+      "name": "cocina_sur|sala_sur",
+      "between": [
+        "cocina_sur",
+        "sala_sur"
+      ]
+    },
+    {
+      "from": "rooms",
+      "name": "sala_sur|bano_sur",
+      "between": [
+        "sala_sur",
+        "bano_sur"
+      ]
+    },
+    {
+      "from": "rooms",
+      "name": "sala_sur|bano_sur#2",
+      "between": [
+        "sala_sur",
+        "bano_sur"
+      ]
+    },
+    {
+      "from": "rooms",
+      "name": "sala_sur|dist_sur",
+      "between": [
+        "sala_sur",
+        "dist_sur"
+      ]
+    },
+    {
+      "from": "rooms",
+      "name": "sala_sur|dist_sur#2",
+      "between": [
+        "sala_sur",
+        "dist_sur"
+      ]
+    },
+    {
+      "from": "rooms",
+      "name": "sala_sur|dorm_sur",
+      "between": [
+        "sala_sur",
+        "dorm_sur"
+      ]
+    },
+    {
+      "from": "rooms",
+      "name": "bano_sur|dist_sur",
+      "between": [
+        "bano_sur",
+        "dist_sur"
+      ]
+    },
+    {
+      "from": "rooms",
+      "name": "bano_sur|dorm_sur",
+      "between": [
+        "bano_sur",
+        "dorm_sur"
+      ]
+    },
+    {
+      "from": "rooms",
+      "name": "dist_sur|dorm_sur",
+      "between": [
+        "dist_sur",
+        "dorm_sur"
+      ]
+    }
+  ],
+  "heights": {
+    "storey_height": 2800,
+    "elevation": 0,
+    "clear_height": 2600,
+    "clear_height_source": "authored",
+    "walls": [
+      {
+        "id": "exterior",
+        "height": 2800
+      },
+      {
+        "id": "bano_norte|dist_norte",
+        "height": 2800
+      },
+      {
+        "id": "bano_norte|dorm_norte",
+        "height": 2800
+      },
+      {
+        "id": "dist_norte|dorm_norte",
+        "height": 2800
+      },
+      {
+        "id": "dist_norte|sala_norte",
+        "height": 2800
+      },
+      {
+        "id": "dorm_norte|sala_norte",
+        "height": 2800
+      },
+      {
+        "id": "sala_norte|lav_norte",
+        "height": 2800
+      },
+      {
+        "id": "sala_norte|lav_norte#2",
+        "height": 2800
+      },
+      {
+        "id": "sala_norte|cocina_norte",
+        "height": 2800
+      },
+      {
+        "id": "lav_norte|cocina_norte",
+        "height": 2800
+      },
+      {
+        "id": "cocina_norte|hall",
+        "height": 2800
+      },
+      {
+        "id": "hall|caja_escalera",
+        "height": 2800
+      },
+      {
+        "id": "hall|cocina_sur",
+        "height": 2800
+      },
+      {
+        "id": "caja_escalera|lavanderia",
+        "height": 2800
+      },
+      {
+        "id": "caja_escalera|cocina_sur",
+        "height": 2800
+      },
+      {
+        "id": "lavanderia|cocina_sur",
+        "height": 2800
+      },
+      {
+        "id": "lavanderia|sala_sur",
+        "height": 2800
+      },
+      {
+        "id": "cocina_sur|sala_sur",
+        "height": 2800
+      },
+      {
+        "id": "sala_sur|bano_sur",
+        "height": 2800
+      },
+      {
+        "id": "sala_sur|bano_sur#2",
+        "height": 2800
+      },
+      {
+        "id": "sala_sur|dist_sur",
+        "height": 2800
+      },
+      {
+        "id": "sala_sur|dist_sur#2",
+        "height": 2800
+      },
+      {
+        "id": "sala_sur|dorm_sur",
+        "height": 2800
+      },
+      {
+        "id": "bano_sur|dist_sur",
+        "height": 2800
+      },
+      {
+        "id": "bano_sur|dorm_sur",
+        "height": 2800
+      },
+      {
+        "id": "dist_sur|dorm_sur",
+        "height": 2800
+      }
+    ]
+  },
+  "access": {
+    "entrances": [
+      "d_frente"
+    ],
+    "hasEntrance": true,
+    "edges": [
+      {
+        "doorId": "d_bano_n",
+        "kind": "door",
+        "between": [
+          "bano_norte",
+          "dist_norte"
+        ],
+        "nominalWidth": 775,
+        "estimatedClearWidth": 715,
+        "hostCategory": "partition",
+        "hostWallId": "bano_norte|dist_norte",
+        "exterior": false,
+        "ambiguous": false
+      },
+      {
+        "doorId": "d_dorm_n",
+        "kind": "door",
+        "between": [
+          "dist_norte",
+          "dorm_norte"
+        ],
+        "nominalWidth": 850,
+        "estimatedClearWidth": 790,
+        "hostCategory": "partition",
+        "hostWallId": "dist_norte|dorm_norte",
+        "exterior": false,
+        "ambiguous": false
+      },
+      {
+        "doorId": "d_lav_n",
+        "kind": "door",
+        "between": [
+          "sala_norte",
+          "lav_norte"
+        ],
+        "nominalWidth": 800,
+        "estimatedClearWidth": 740,
+        "hostCategory": "partition",
+        "hostWallId": "sala_norte|lav_norte#2",
+        "exterior": false,
+        "ambiguous": false
+      },
+      {
+        "doorId": "d_entrada_n",
+        "kind": "door",
+        "between": [
+          "cocina_norte",
+          "hall"
+        ],
+        "nominalWidth": 900,
+        "estimatedClearWidth": 840,
+        "hostCategory": "partition",
+        "hostWallId": "cocina_norte|hall",
+        "exterior": false,
+        "ambiguous": false
+      },
+      {
+        "doorId": "d_entrada_s",
+        "kind": "door",
+        "between": [
+          "hall",
+          "cocina_sur"
+        ],
+        "nominalWidth": 900,
+        "estimatedClearWidth": 840,
+        "hostCategory": "partition",
+        "hostWallId": "hall|cocina_sur",
+        "exterior": false,
+        "ambiguous": false
+      },
+      {
+        "doorId": "d_lav",
+        "kind": "door",
+        "between": [
+          "lavanderia",
+          "cocina_sur"
+        ],
+        "nominalWidth": 800,
+        "estimatedClearWidth": 740,
+        "hostCategory": "partition",
+        "hostWallId": "lavanderia|cocina_sur",
+        "exterior": false,
+        "ambiguous": false
+      },
+      {
+        "doorId": "d_bano_s",
+        "kind": "door",
+        "between": [
+          "bano_sur",
+          "dist_sur"
+        ],
+        "nominalWidth": 775,
+        "estimatedClearWidth": 715,
+        "hostCategory": "partition",
+        "hostWallId": "bano_sur|dist_sur",
+        "exterior": false,
+        "ambiguous": false
+      },
+      {
+        "doorId": "d_dorm_s",
+        "kind": "door",
+        "between": [
+          "dist_sur",
+          "dorm_sur"
+        ],
+        "nominalWidth": 800,
+        "estimatedClearWidth": 740,
+        "hostCategory": "partition",
+        "hostWallId": "dist_sur|dorm_sur",
+        "exterior": false,
+        "ambiguous": false
+      },
+      {
+        "doorId": "d_frente",
+        "kind": "door",
+        "between": [
+          "exterior",
+          "dorm_sur"
+        ],
+        "nominalWidth": 1800,
+        "estimatedClearWidth": 840,
+        "hostCategory": "exterior",
+        "hostWallId": "exterior",
+        "exterior": true,
+        "ambiguous": false
+      },
+      {
+        "doorId": "dist_norte|sala_norte:open",
+        "kind": "opening",
+        "between": [
+          "dist_norte",
+          "sala_norte"
+        ],
+        "nominalWidth": 1325,
+        "estimatedClearWidth": 1325,
+        "hostCategory": "partition",
+        "hostWallId": "dist_norte|sala_norte",
+        "exterior": false,
+        "ambiguous": false
+      },
+      {
+        "doorId": "sala_norte|cocina_norte:open",
+        "kind": "opening",
+        "between": [
+          "sala_norte",
+          "cocina_norte"
+        ],
+        "nominalWidth": 3575,
+        "estimatedClearWidth": 3575,
+        "hostCategory": "partition",
+        "hostWallId": "sala_norte|cocina_norte",
+        "exterior": false,
+        "ambiguous": false
+      },
+      {
+        "doorId": "hall|caja_escalera:open",
+        "kind": "opening",
+        "between": [
+          "hall",
+          "caja_escalera"
+        ],
+        "nominalWidth": 1025,
+        "estimatedClearWidth": 1025,
+        "hostCategory": "partition",
+        "hostWallId": "hall|caja_escalera",
+        "exterior": false,
+        "ambiguous": false
+      },
+      {
+        "doorId": "cocina_sur|sala_sur:open",
+        "kind": "opening",
+        "between": [
+          "cocina_sur",
+          "sala_sur"
+        ],
+        "nominalWidth": 3575,
+        "estimatedClearWidth": 3575,
+        "hostCategory": "partition",
+        "hostWallId": "cocina_sur|sala_sur",
+        "exterior": false,
+        "ambiguous": false
+      },
+      {
+        "doorId": "o_dist_s",
+        "kind": "opening",
+        "between": [
+          "sala_sur",
+          "dist_sur"
+        ],
+        "nominalWidth": 850,
+        "estimatedClearWidth": 850,
+        "hostCategory": "partition",
+        "hostWallId": "sala_sur|dist_sur",
+        "exterior": false,
+        "ambiguous": false
+      }
+    ],
+    "rooms": [
+      {
+        "id": "bano_norte",
+        "depthFromEntrance": 9,
+        "reachable": true,
+        "bottleneckClearWidth": 715
+      },
+      {
+        "id": "dist_norte",
+        "depthFromEntrance": 8,
+        "reachable": true,
+        "bottleneckClearWidth": 740
+      },
+      {
+        "id": "dorm_norte",
+        "depthFromEntrance": 9,
+        "reachable": true,
+        "bottleneckClearWidth": 740
+      },
+      {
+        "id": "sala_norte",
+        "depthFromEntrance": 7,
+        "reachable": true,
+        "bottleneckClearWidth": 740
+      },
+      {
+        "id": "lav_norte",
+        "depthFromEntrance": 8,
+        "reachable": true,
+        "bottleneckClearWidth": 740
+      },
+      {
+        "id": "cocina_norte",
+        "depthFromEntrance": 6,
+        "reachable": true,
+        "bottleneckClearWidth": 740
+      },
+      {
+        "id": "hall",
+        "depthFromEntrance": 5,
+        "reachable": true,
+        "bottleneckClearWidth": 740
+      },
+      {
+        "id": "caja_escalera",
+        "depthFromEntrance": 6,
+        "reachable": true,
+        "bottleneckClearWidth": 740
+      },
+      {
+        "id": "lavanderia",
+        "depthFromEntrance": 5,
+        "reachable": true,
+        "bottleneckClearWidth": 740
+      },
+      {
+        "id": "cocina_sur",
+        "depthFromEntrance": 4,
+        "reachable": true,
+        "bottleneckClearWidth": 740
+      },
+      {
+        "id": "sala_sur",
+        "depthFromEntrance": 3,
+        "reachable": true,
+        "bottleneckClearWidth": 740
+      },
+      {
+        "id": "bano_sur",
+        "depthFromEntrance": 3,
+        "reachable": true,
+        "bottleneckClearWidth": 715
+      },
+      {
+        "id": "dist_sur",
+        "depthFromEntrance": 2,
+        "reachable": true,
+        "bottleneckClearWidth": 740
+      },
+      {
+        "id": "dorm_sur",
+        "depthFromEntrance": 1,
+        "reachable": true,
+        "bottleneckClearWidth": 840
+      }
+    ]
+  },
+  "circulation": {
+    "entranceId": "d_frente",
+    "cellSizeMm": 100,
+    "bodyRadiusMm": 300,
+    "rooms": [
+      {
+        "roomId": "bano_norte",
+        "walkDistanceMm": 23800,
+        "bottleneckClearWidthMm": 700,
+        "detourRatio": 1.3
+      },
+      {
+        "roomId": "dist_norte",
+        "walkDistanceMm": 23000,
+        "bottleneckClearWidthMm": 700,
+        "detourRatio": 1.31
+      },
+      {
+        "roomId": "dorm_norte",
+        "walkDistanceMm": 24800,
+        "bottleneckClearWidthMm": 700,
+        "detourRatio": 1.37
+      },
+      {
+        "roomId": "sala_norte",
+        "walkDistanceMm": 19800,
+        "bottleneckClearWidthMm": 700,
+        "detourRatio": 1.29
+      },
+      {
+        "roomId": "lav_norte",
+        "walkDistanceMm": 19700,
+        "bottleneckClearWidthMm": 700,
+        "detourRatio": 1.39
+      },
+      {
+        "roomId": "cocina_norte",
+        "walkDistanceMm": 17500,
+        "bottleneckClearWidthMm": 700,
+        "detourRatio": 1.47
+      },
+      {
+        "roomId": "hall",
+        "walkDistanceMm": 12800,
+        "bottleneckClearWidthMm": 700,
+        "detourRatio": 1.27
+      },
+      {
+        "roomId": "lavanderia",
+        "walkDistanceMm": 10000,
+        "bottleneckClearWidthMm": 700,
+        "detourRatio": 1.35
+      },
+      {
+        "roomId": "cocina_sur",
+        "walkDistanceMm": 9300,
+        "bottleneckClearWidthMm": 700,
+        "detourRatio": 1.18
+      },
+      {
+        "roomId": "sala_sur",
+        "walkDistanceMm": 6500,
+        "bottleneckClearWidthMm": 700,
+        "detourRatio": 1.26
+      },
+      {
+        "roomId": "bano_sur",
+        "walkDistanceMm": 6200,
+        "bottleneckClearWidthMm": 700,
+        "detourRatio": 1.53
+      },
+      {
+        "roomId": "dist_sur",
+        "walkDistanceMm": 4900,
+        "bottleneckClearWidthMm": 700,
+        "detourRatio": 1.32
+      },
+      {
+        "roomId": "dorm_sur",
+        "walkDistanceMm": 2300,
+        "bottleneckClearWidthMm": 840,
+        "detourRatio": 1.35
+      }
+    ],
+    "routes": [
+      {
+        "fromRoomId": "cocina_norte",
+        "toRoomId": "sala_norte",
+        "walkDistanceMm": 4100,
+        "bottleneckClearWidthMm": 1900,
+        "detourRatio": 1.18
+      },
+      {
+        "fromRoomId": "cocina_sur",
+        "toRoomId": "sala_sur",
+        "walkDistanceMm": 3600,
+        "bottleneckClearWidthMm": 2900,
+        "detourRatio": 1.29
+      },
+      {
+        "fromRoomId": "dorm_norte",
+        "toRoomId": "bano_norte",
+        "walkDistanceMm": 3000,
+        "bottleneckClearWidthMm": 700,
+        "detourRatio": 1.25
+      },
+      {
+        "fromRoomId": "dorm_sur",
+        "toRoomId": "bano_sur",
+        "walkDistanceMm": 3900,
+        "bottleneckClearWidthMm": 715,
+        "detourRatio": 1.36
+      }
+    ],
+    "unmeasured": [
+      {
+        "roomId": "caja_escalera",
+        "reason": "no_threshold"
+      }
+    ]
+  },
+  "totals": {
+    "rooms": 14,
+    "doors": 9,
+    "windows": 9,
+    "floor_area_m2": 98.71,
+    "gross_internal_area_m2": 94.94,
+    "gross_internal_area_all_levels_m2": 94.94,
+    "net_floor_area_m2": 90.51,
+    "outdoor_area_m2": 2.5
+  },
+  "input_graph": {
+    "bano_norte": [
+      "dist_norte"
+    ],
+    "dist_norte": [
+      "bano_norte",
+      "dorm_norte",
+      "sala_norte"
+    ],
+    "dorm_norte": [
+      "dist_norte"
+    ],
+    "sala_norte": [
+      "dist_norte",
+      "lav_norte",
+      "cocina_norte"
+    ],
+    "lav_norte": [
+      "sala_norte"
+    ],
+    "cocina_norte": [
+      "sala_norte",
+      "hall"
+    ],
+    "hall": [
+      "cocina_norte",
+      "caja_escalera",
+      "cocina_sur"
+    ],
+    "caja_escalera": [
+      "hall"
+    ],
+    "lavanderia": [
+      "cocina_sur"
+    ],
+    "cocina_sur": [
+      "hall",
+      "lavanderia",
+      "sala_sur"
+    ],
+    "sala_sur": [
+      "cocina_sur",
+      "dist_sur"
+    ],
+    "bano_sur": [
+      "dist_sur"
+    ],
+    "dist_sur": [
+      "sala_sur",
+      "bano_sur",
+      "dorm_sur"
+    ],
+    "dorm_sur": [
+      "dist_sur"
+    ]
+  },
+  "freedom": {
+    "rooms": {
+      "total": 14,
+      "absolute": 14,
+      "relational": 0,
+      "strip": 0
+    },
+    "openings": {
+      "total": 23,
+      "attached": 0,
+      "absolute": 4,
+      "relational": 19
+    },
+    "furniture": {
+      "total": 30,
+      "anchored": 3,
+      "againstWall": 0,
+      "absolute": 2,
+      "relational": 25
+    },
+    "elements": [
+      {
+        "id": "bano_norte",
+        "kind": "room",
+        "placement": "absolute"
+      },
+      {
+        "id": "dist_norte",
+        "kind": "room",
+        "placement": "absolute"
+      },
+      {
+        "id": "dorm_norte",
+        "kind": "room",
+        "placement": "absolute"
+      },
+      {
+        "id": "sala_norte",
+        "kind": "room",
+        "placement": "absolute"
+      },
+      {
+        "id": "lav_norte",
+        "kind": "room",
+        "placement": "absolute"
+      },
+      {
+        "id": "cocina_norte",
+        "kind": "room",
+        "placement": "absolute"
+      },
+      {
+        "id": "hall",
+        "kind": "room",
+        "placement": "absolute"
+      },
+      {
+        "id": "caja_escalera",
+        "kind": "room",
+        "placement": "absolute"
+      },
+      {
+        "id": "lavanderia",
+        "kind": "room",
+        "placement": "absolute"
+      },
+      {
+        "id": "cocina_sur",
+        "kind": "room",
+        "placement": "absolute"
+      },
+      {
+        "id": "sala_sur",
+        "kind": "room",
+        "placement": "absolute"
+      },
+      {
+        "id": "bano_sur",
+        "kind": "room",
+        "placement": "absolute"
+      },
+      {
+        "id": "dist_sur",
+        "kind": "room",
+        "placement": "absolute"
+      },
+      {
+        "id": "dorm_sur",
+        "kind": "room",
+        "placement": "absolute"
+      },
+      {
+        "id": "d_bano_n",
+        "kind": "door",
+        "placement": "relational"
+      },
+      {
+        "id": "d_dorm_n",
+        "kind": "door",
+        "placement": "relational"
+      },
+      {
+        "id": "d_lav_n",
+        "kind": "door",
+        "placement": "relational"
+      },
+      {
+        "id": "d_entrada_n",
+        "kind": "door",
+        "placement": "relational"
+      },
+      {
+        "id": "d_entrada_s",
+        "kind": "door",
+        "placement": "relational"
+      },
+      {
+        "id": "d_lav",
+        "kind": "door",
+        "placement": "relational"
+      },
+      {
+        "id": "d_bano_s",
+        "kind": "door",
+        "placement": "relational"
+      },
+      {
+        "id": "d_dorm_s",
+        "kind": "door",
+        "placement": "relational"
+      },
+      {
+        "id": "d_frente",
+        "kind": "door",
+        "placement": "relational"
+      },
+      {
+        "id": "w_bano_n",
+        "kind": "window",
+        "placement": "relational"
+      },
+      {
+        "id": "w_dorm_n_t",
+        "kind": "window",
+        "placement": "relational"
+      },
+      {
+        "id": "w_dorm_n_r",
+        "kind": "window",
+        "placement": "relational"
+      },
+      {
+        "id": "w_sala_n",
+        "kind": "window",
+        "placement": "relational"
+      },
+      {
+        "id": "w_cocina_n",
+        "kind": "window",
+        "placement": "relational"
+      },
+      {
+        "id": "w_hall",
+        "kind": "window",
+        "placement": "relational"
+      },
+      {
+        "id": "w_cocina_s",
+        "kind": "window",
+        "placement": "relational"
+      },
+      {
+        "id": "w_sala_s",
+        "kind": "window",
+        "placement": "relational"
+      },
+      {
+        "id": "w_dorm_s_r",
+        "kind": "window",
+        "placement": "relational"
+      },
+      {
+        "id": "dist_norte|sala_norte:open",
+        "kind": "opening",
+        "placement": "absolute"
+      },
+      {
+        "id": "sala_norte|cocina_norte:open",
+        "kind": "opening",
+        "placement": "absolute"
+      },
+      {
+        "id": "hall|caja_escalera:open",
+        "kind": "opening",
+        "placement": "absolute"
+      },
+      {
+        "id": "cocina_sur|sala_sur:open",
+        "kind": "opening",
+        "placement": "absolute"
+      },
+      {
+        "id": "o_dist_s",
+        "kind": "opening",
+        "placement": "relational"
+      },
+      {
+        "id": "shower_1",
+        "kind": "furniture",
+        "placement": "anchored"
+      },
+      {
+        "id": "wc_2",
+        "kind": "furniture",
+        "placement": "relational"
+      },
+      {
+        "id": "basin_3",
+        "kind": "furniture",
+        "placement": "relational"
+      },
+      {
+        "id": "double_bed_4",
+        "kind": "furniture",
+        "placement": "relational"
+      },
+      {
+        "id": "wardrobe_5",
+        "kind": "furniture",
+        "placement": "relational"
+      },
+      {
+        "id": "wall_ac_6",
+        "kind": "furniture",
+        "placement": "relational"
+      },
+      {
+        "id": "tv_unit_7",
+        "kind": "furniture",
+        "placement": "relational"
+      },
+      {
+        "id": "sofa_l_8",
+        "kind": "furniture",
+        "placement": "anchored"
+      },
+      {
+        "id": "wall_ac_9",
+        "kind": "furniture",
+        "placement": "relational"
+      },
+      {
+        "id": "washer_10",
+        "kind": "furniture",
+        "placement": "relational"
+      },
+      {
+        "id": "kitchen_sink_11",
+        "kind": "furniture",
+        "placement": "relational"
+      },
+      {
+        "id": "stove_12",
+        "kind": "furniture",
+        "placement": "relational"
+      },
+      {
+        "id": "counter_13",
+        "kind": "furniture",
+        "placement": "relational"
+      },
+      {
+        "id": "fridge_14",
+        "kind": "furniture",
+        "placement": "relational"
+      },
+      {
+        "id": "bar_counter_15",
+        "kind": "furniture",
+        "placement": "absolute"
+      },
+      {
+        "id": "stove_16",
+        "kind": "furniture",
+        "placement": "relational"
+      },
+      {
+        "id": "counter_17",
+        "kind": "furniture",
+        "placement": "relational"
+      },
+      {
+        "id": "kitchen_sink_18",
+        "kind": "furniture",
+        "placement": "relational"
+      },
+      {
+        "id": "fridge_19",
+        "kind": "furniture",
+        "placement": "relational"
+      },
+      {
+        "id": "bar_counter_20",
+        "kind": "furniture",
+        "placement": "absolute"
+      },
+      {
+        "id": "washer_21",
+        "kind": "furniture",
+        "placement": "relational"
+      },
+      {
+        "id": "sofa_22",
+        "kind": "furniture",
+        "placement": "relational"
+      },
+      {
+        "id": "tv_unit_23",
+        "kind": "furniture",
+        "placement": "relational"
+      },
+      {
+        "id": "wall_ac_24",
+        "kind": "furniture",
+        "placement": "relational"
+      },
+      {
+        "id": "shower_25",
+        "kind": "furniture",
+        "placement": "anchored"
+      },
+      {
+        "id": "wc_26",
+        "kind": "furniture",
+        "placement": "relational"
+      },
+      {
+        "id": "basin_27",
+        "kind": "furniture",
+        "placement": "relational"
+      },
+      {
+        "id": "double_bed_28",
+        "kind": "furniture",
+        "placement": "relational"
+      },
+      {
+        "id": "wardrobe_29",
+        "kind": "furniture",
+        "placement": "relational"
+      },
+      {
+        "id": "wall_ac_30",
+        "kind": "furniture",
+        "placement": "relational"
+      }
+    ],
+    "walls": {
+      "total": 26,
+      "derived": 26,
+      "absolute": 0
+    }
+  },
+  "schedule": [
+    {
+      "no": "01",
+      "id": "bano_norte",
+      "name": "Baño Fondo",
+      "area_m2": 3.05,
+      "net_area_m2": 2.62,
+      "zone": "depto_fondo"
+    },
+    {
+      "no": "02",
+      "id": "dist_norte",
+      "name": "Dist. N",
+      "area_m2": 1.74,
+      "net_area_m2": 1.46,
+      "zone": "depto_fondo"
+    },
+    {
+      "no": "03",
+      "id": "dorm_norte",
+      "name": "Dormitorio Fondo",
+      "area_m2": 11.22,
+      "net_area_m2": 10.4,
+      "zone": "depto_fondo"
+    },
+    {
+      "no": "04",
+      "id": "sala_norte",
+      "name": "Sala Fondo",
+      "area_m2": 16.75,
+      "net_area_m2": 15.75,
+      "zone": "depto_fondo"
+    },
+    {
+      "no": "05",
+      "id": "lav_norte",
+      "name": "Lav. N",
+      "area_m2": 1.44,
+      "net_area_m2": 1.18,
+      "zone": "depto_fondo"
+    },
+    {
+      "no": "06",
+      "id": "cocina_norte",
+      "name": "Cocina Fondo",
+      "area_m2": 12.85,
+      "net_area_m2": 11.99,
+      "zone": "depto_fondo"
+    },
+    {
+      "no": "07",
+      "id": "hall",
+      "name": "Hall",
+      "area_m2": 5.82,
+      "net_area_m2": 5.17,
+      "zone": "circulacion"
+    },
+    {
+      "no": "08",
+      "id": "caja_escalera",
+      "name": "Baja P.B.",
+      "area_m2": 2.01,
+      "net_area_m2": 1.69,
+      "zone": "circulacion"
+    },
+    {
+      "no": "09",
+      "id": "lavanderia",
+      "name": "Lav. S",
+      "area_m2": 1.44,
+      "net_area_m2": 1.18,
+      "zone": "circulacion"
+    },
+    {
+      "no": "10",
+      "id": "cocina_sur",
+      "name": "Cocina Frente",
+      "area_m2": 11.1,
+      "net_area_m2": 10.37,
+      "zone": "depto_frente"
+    },
+    {
+      "no": "11",
+      "id": "sala_sur",
+      "name": "Sala Frente",
+      "area_m2": 11.1,
+      "net_area_m2": 10.2,
+      "zone": "depto_frente"
+    },
+    {
+      "no": "12",
+      "id": "bano_sur",
+      "name": "Baño Frente",
+      "area_m2": 3.05,
+      "net_area_m2": 2.65,
+      "zone": "depto_frente"
+    },
+    {
+      "no": "13",
+      "id": "dist_sur",
+      "name": "Dist. S",
+      "area_m2": 1.38,
+      "net_area_m2": 1.16,
+      "zone": "depto_frente"
+    },
+    {
+      "no": "14",
+      "id": "dorm_sur",
+      "name": "Dormitorio Frente",
+      "area_m2": 15.76,
+      "net_area_m2": 14.69,
+      "zone": "depto_frente"
+    }
+  ],
+  "zones": [
+    {
+      "id": "depto_fondo",
+      "label": "Depto. Fondo",
+      "path": "depto_fondo",
+      "rooms": [
+        "bano_norte",
+        "dist_norte",
+        "dorm_norte",
+        "sala_norte",
+        "lav_norte",
+        "cocina_norte"
+      ],
+      "room_count": 6,
+      "floor_area_m2": 47.05
+    },
+    {
+      "id": "circulacion",
+      "label": "Circulación",
+      "path": "circulacion",
+      "rooms": [
+        "hall",
+        "caja_escalera",
+        "lavanderia"
+      ],
+      "room_count": 3,
+      "floor_area_m2": 9.27
+    },
+    {
+      "id": "depto_frente",
+      "label": "Depto. Frente (Calle)",
+      "path": "depto_frente",
+      "rooms": [
+        "cocina_sur",
+        "sala_sur",
+        "bano_sur",
+        "dist_sur",
+        "dorm_sur"
+      ],
+      "room_count": 5,
+      "floor_area_m2": 42.39
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "W_GRID_SNAPPED",
+      "severity": "warning",
+      "message": "Furniture \"wall_ac_6\" size 850 x 220 was snapped to 850 x 225 by `grid 25`",
+      "line": 93,
+      "col": 62,
+      "span": [
+        5686,
+        5693
+      ],
+      "fix": "Write a multiple of the grid, or set a finer `grid`.",
+      "hints": [
+        "The drawing, `describe()` and `lint()` all use 850 x 225. Write a multiple of 25 mm, or set a finer `grid`, to keep the value as written."
+      ]
+    },
+    {
+      "code": "W_GRID_SNAPPED",
+      "severity": "warning",
+      "message": "Furniture \"wall_ac_9\" size 900 x 220 was snapped to 900 x 225 by `grid 25`",
+      "line": 98,
+      "col": 62,
+      "span": [
+        6020,
+        6027
+      ],
+      "fix": "Write a multiple of the grid, or set a finer `grid`.",
+      "hints": [
+        "The drawing, `describe()` and `lint()` all use 900 x 225. Write a multiple of 25 mm, or set a finer `grid`, to keep the value as written."
+      ]
+    },
+    {
+      "code": "W_GRID_SNAPPED",
+      "severity": "warning",
+      "message": "Furniture \"wall_ac_24\" size 800 x 220 was snapped to 800 x 225 by `grid 25`",
+      "line": 120,
+      "col": 60,
+      "span": [
+        7445,
+        7452
+      ],
+      "fix": "Write a multiple of the grid, or set a finer `grid`.",
+      "hints": [
+        "The drawing, `describe()` and `lint()` all use 800 x 225. Write a multiple of 25 mm, or set a finer `grid`, to keep the value as written."
+      ]
+    },
+    {
+      "code": "W_GRID_SNAPPED",
+      "severity": "warning",
+      "message": "Furniture \"wall_ac_30\" size 850 x 220 was snapped to 850 x 225 by `grid 25`",
+      "line": 129,
+      "col": 60,
+      "span": [
+        8004,
+        8011
+      ],
+      "fix": "Write a multiple of the grid, or set a finer `grid`.",
+      "hints": [
+        "The drawing, `describe()` and `lint()` all use 850 x 225. Write a multiple of 25 mm, or set a finer `grid`, to keep the value as written."
+      ]
+    }
+  ]
+}

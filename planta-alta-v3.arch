@@ -1,0 +1,149 @@
+plan "Planta Alta V3 — Eléctrico y A/C (5.00 x 21.00 m)" {
+  units mm
+  grid 25
+  paper A3 portrait
+  scale 1:100
+  north up
+  dims auto all
+  height 2800 clear 2600
+
+  sheet text {
+    decimal "."
+    total "TOTAL"
+  }
+
+  # ==================== DEPARTAMENTO FONDO (POSTERIOR) ====================
+  zone depto_fondo "Depto. Fondo" {
+    room id=bano_norte at (0, 75) size 1450x2100 label "Baño Fondo" uses bath floor tile
+    room id=dist_norte at (0, 2175) size 1450x1200 label "Dist. N" at (725, 3100) uses hall floor timber
+    room id=dorm_norte at (1450, 75) size 3400x3300 label "Dormitorio Fondo" uses bedroom floor timber
+    room id=sala_norte polygon (0, 3375) (4850, 3375) (4850, 7125) (1150, 7125) (1150, 5875) (0, 5875) label "Sala Fondo" at (2500, 4500) uses living floor timber
+    room id=lav_norte at (0, 5875) size 1150x1250 label "Lav. N" uses utility floor tile
+    room id=cocina_norte at (0, 7125) size 4850x2650 label "Cocina Fondo" uses kitchen floor tile
+  }
+
+  # ==================== CIRCULACIÓN CENTRAL ====================
+  zone circulacion "Circulación" {
+    room id=hall at (0, 9775) size 4850x1200 label "Hall" uses hall floor tile
+    room id=caja_escalera at (0, 10975) size 1150x1750 label "Baja P.B." uses circulation floor tile
+    room id=lavanderia at (0, 12725) size 1150x1250 label "Lav. S" uses utility floor tile
+  }
+
+  # ==================== DEPARTAMENTO FRENTE (FACHADA CALLE) ====================
+  zone depto_frente "Depto. Frente (Calle)" {
+    room id=cocina_sur at (1150, 10975) size 3700x3000 label "Cocina Frente" uses kitchen floor tile
+    room id=sala_sur polygon (0, 13975) (4850, 13975) (4850, 17175) (2600, 17175) (2600, 15975) (1450, 15975) (1450, 15075) (0, 15075) label "Sala Frente" at (2450, 14750) uses living floor timber
+    room id=bano_sur at (0, 15075) size 1450x2100 label "Baño Frente" uses bath floor tile
+    room id=dist_sur at (1450, 15975) size 1150x1200 label "Dist. S" uses hall floor timber
+    room id=dorm_sur at (0, 17175) size 4850x3250 label "Dormitorio Frente" uses bedroom floor timber
+  }
+
+  # Retiro / alero frontal real de fachada (5.00 x 0.50 m — margen mínimo hacia la calle)
+  outdoor id=retiro_frontal balcony at (-75, 20500) size 5000x500 label "Retiro Frontal (Calle)" rail bottom left right
+
+  # ==================== MUROS (EXTERIOR 15 cm, TABIQUES 10 cm) ====================
+  walls from rooms exterior 150 partition 100 {
+    open between sala_norte and dist_norte
+    open between sala_norte and cocina_norte
+    open between hall and caja_escalera
+    open between cocina_sur and sala_sur
+  }
+
+  # ==================== HUECO DE ESCALERA (LLEGA DESDE PLANTA BAJA) ====================
+  void id=hueco_escalera polygon (75, 9825) (3325, 9825) (3325, 10925) (1100, 10925) (1100, 12675) (75, 12675) rail 0 2 3
+
+  # ==================== COTAS EXPLÍCITAS EN METROS PARA OBRA ====================
+  dim (4925, 0)->(-75, 0) offset 1850 text "ANCHO EXTERIOR TOTAL: 5.00 m"
+  dim (-75, 0)->(-75, 21000) offset 2050 text "LARGO TOTAL EXTERIOR: 21.00 m (20.50 m edif. + 0.50 m retiro calle)"
+
+  # ==================== PUERTAS Y ACCESOS ====================
+  door id=d_bano_n hinged between bano_norte and dist_norte at center width 780 swing into dist_norte
+  door id=d_dorm_n hinged between dist_norte and dorm_norte at center width 850 swing into dorm_norte
+  door id=d_lav_n bifold between lav_norte and sala_norte at 625 from lav_norte.top width 800 swing into sala_norte slide left open 0.8
+
+  door id=d_entrada_n hinged between hall and cocina_norte at 650 from hall.right width 900 swing into cocina_norte
+  door id=d_entrada_s hinged between hall and cocina_sur at 650 from hall.right width 900 swing into cocina_sur
+
+  opening id=o_dist_s between sala_sur and dist_sur at 575 from dist_sur.left width 850
+  door id=d_lav bifold between lavanderia and cocina_sur at 625 from lavanderia.top width 800 swing into cocina_sur slide left open 0.8
+  door id=d_bano_s hinged between bano_sur and dist_sur at center width 780 swing into dist_sur
+  door id=d_dorm_s hinged between dist_sur and dorm_sur at center width 800 swing into dorm_sur
+
+  door id=d_frente glazed_sliding on dorm_sur.bottom at 1650 from dorm_sur.left width 1800 slide left open 0.5
+
+  # ==================== VENTANAS (LATERAL DERECHO SOBRE VECINO 1 PLANTA + FONDO) ====================
+  window id=w_bano_n tilt on bano_norte.top at center width 600 sill 1500
+  window id=w_dorm_n_t sliding on dorm_norte.top at center width 1800 sill 900
+  window id=w_dorm_n_r sliding on dorm_norte.right at center width 1500 sill 900
+  window id=w_sala_n sliding on sala_norte.right at center width 2000 sill 900
+  window id=w_cocina_n sliding on cocina_norte.right at center width 1400 sill 1100
+  window id=w_hall fixed on hall.right at center width 700 sill 1200
+  window id=w_cocina_s sliding on cocina_sur.right at center width 1600 sill 1100
+  window id=w_sala_s sliding on sala_sur.right at center width 1800 sill 900
+  window id=w_dorm_s_r sliding on dorm_sur.right at center width 1500 sill 900
+
+  # ==================== MOBILIARIO + A/C SPLIT (220V) DEPTO. FONDO ====================
+  furniture shower in bano_norte anchor top-left flush size 850x850
+  furniture wc against bano_norte.left offset 1425 size 400x650 in bano_norte
+  furniture basin against bano_norte.right offset 1350 size 500x400 in bano_norte
+
+  furniture double_bed against dorm_norte.left offset 1100 size 1450x1900 in dorm_norte
+  furniture wardrobe against dorm_norte.bottom offset 2400 size 1600x550 in dorm_norte
+  # A/C Split Dormitorio Fondo (pared derecha, lado ventanas, frente a cama)
+  furniture wall_ac against dorm_norte.right offset 550 size 850x220 label "A/C 12k" in dorm_norte
+
+  furniture tv_unit against sala_norte.top offset 3100 size 1800x400 in sala_norte
+  furniture sofa_l in sala_norte anchor bottom-right flush inset 200 size 2100x1450 rotate 180
+  # A/C Split Sala Fondo (pared derecha, lado ventanas)
+  furniture wall_ac against sala_norte.right offset 525 size 900x220 label "A/C 18k" in sala_norte
+
+  furniture washer against lav_norte.bottom offset 325 size 550x550 in lav_norte
+
+  furniture kitchen_sink against cocina_norte.left offset 400 size 600x600 in cocina_norte
+  furniture stove against cocina_norte.left offset 1000 size 600x600 in cocina_norte
+  furniture counter against cocina_norte.left offset 1575 size 550x600 in cocina_norte
+  furniture fridge against cocina_norte.left offset 2200 size 600x650 in cocina_norte
+  furniture bar_counter at (2200, 8150) size 700x1600 rotate 90 label "Isla" in cocina_norte
+
+  # ==================== MOBILIARIO + A/C SPLIT (220V) DEPTO. FRENTE ====================
+  furniture stove against cocina_sur.top offset 350 size 600x600 in cocina_sur
+  furniture counter against cocina_sur.top offset 900 size 500x600 in cocina_sur
+  furniture kitchen_sink against cocina_sur.top offset 1450 size 600x600 in cocina_sur
+  furniture fridge against cocina_sur.top offset 2050 size 600x650 in cocina_sur
+  furniture bar_counter at (2950, 12850) size 1800x700 label "Isla" in cocina_sur
+
+  furniture washer against lavanderia.bottom offset 325 size 550x550 in lavanderia
+
+  furniture sofa against sala_sur.right offset 1350 size 2000x850 in sala_sur
+  furniture tv_unit against sala_sur.bottom offset 1100 size 1400x400 in sala_sur
+  # A/C Split Sala Frente (pared derecha, lado ventanas)
+  furniture wall_ac against sala_sur.right offset 425 size 800x220 label "A/C 18k" in sala_sur
+
+  furniture shower in bano_sur anchor top-left flush size 850x850
+  furniture wc against bano_sur.left offset 1425 size 400x650 in bano_sur
+  furniture basin against bano_sur.right offset 550 size 500x400 in bano_sur
+
+  furniture double_bed against dorm_sur.left offset 1750 size 1500x2000 in dorm_sur
+  furniture wardrobe against dorm_sur.bottom offset 3850 size 1800x550 in dorm_sur
+  # A/C Split Dormitorio Frente (pared derecha, lado ventanas, frente a cama)
+  furniture wall_ac against dorm_sur.right offset 500 size 850x220 label "A/C 12k" in dorm_sur
+
+  # ==================== CUADROS DE OBRA, NOTAS ELÉCTRICAS (GUAYAQUIL) Y MEMBRETE ====================
+  schedule rooms net
+  legend
+
+  notes "PLANO ELÉCTRICO PRELIMINAR (110V/220V 60 Hz): Guía de puntos eléctricos para validar calibres y cargas con electricista."
+        "2 TABLEROS INDEPENDIENTES (TD-N y TD-S): Cajas de breakers en pared de escalera dentro de Cocina Fondo y Cocina Frente (1 por depto.)."
+        "4 PUNTOS A/C SPLIT 220V (pared derecha, lado ventanas): Dorm. Fondo (12k), Sala Fondo (18k), Sala Frente (18k), Dorm. Frente (12k) — 20A c/u."
+        "CIRCUITOS POR DEPTO: Luces LED (15A) | Enchufes 110V (20A) | Cocina/Baño/Lav. con protección GFCI (20A) | A/C 220V (2x20A)."
+        "BAÑO FRENTE: Prever punto eléctrico en techo para extractor de olores (junto a la luz o con apagador aparte) o tragaluz 60x60 cm."
+        "REFERENCIA: Plano eléctrico generado con archlang-mep (reglas 120V/240V) + Excel de replanteo y materiales adjunto."
+
+  title {
+    project "V3 — Plano Eléctrico"
+    drawn_by "ArchLang + MEP"
+    date "2026-12-19"
+    number "E-01"
+    revision "V3 Eléc"
+  }
+}

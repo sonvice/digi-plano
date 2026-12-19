@@ -974,7 +974,7 @@
 <line x1="6572.36" y1="28599.3" x2="6677.64" y2="28599.3" stroke="#555555" stroke-width="18"/>
 <polygon points="6677.64,28599.3 6625,28624.8 6625,28573.8" fill="#555555" stroke="#555555" stroke-width="23.4"/>
 <text x="6933.56" y="28635" font-size="190" fill="#333333" text-anchor="start" dominant-baseline="central">glazed_sliding door</text>
-<polygon points="9603.2,26085 16953.2,26085 16953.2,31865 9603.2,31865" fill="none" stroke="#333333" stroke-width="18"/>
+<polygon points="9603.2,26085 16953.2,26085 16953.2,32545 9603.2,32545" fill="none" stroke="#333333" stroke-width="18"/>
 <text x="9750.2" y="26255" font-size="190" fill="#333333" text-anchor="start" dominant-baseline="central" font-weight="600">NOTES</text>
 <line x1="9603.2" y1="26425" x2="16953.2" y2="26425" stroke="#333333" stroke-width="18"/>
 <text x="9806.2" y="26595" font-size="190" fill="#333333" text-anchor="end" dominant-baseline="central">1.</text>
@@ -982,23 +982,25 @@
 <text x="9953.2" y="26935" font-size="190" fill="#333333" text-anchor="start" dominant-baseline="central">0.50 m) | Derecha = Ventanas laterales | Izquierda =</text>
 <text x="9953.2" y="27275" font-size="190" fill="#333333" text-anchor="start" dominant-baseline="central">Medianera ciega.</text>
 <text x="9806.2" y="27615" font-size="190" fill="#333333" text-anchor="end" dominant-baseline="central">2.</text>
-<text x="9953.2" y="27615" font-size="190" fill="#333333" text-anchor="start" dominant-baseline="central">COTAS EN PLANO: milímetros (ej. 3400 = 3.40 m = 340 cm).</text>
-<text x="9953.2" y="27955" font-size="190" fill="#333333" text-anchor="start" dominant-baseline="central">Ancho total: 5.00 m | Largo total: 21.00 m.</text>
-<text x="9806.2" y="28295" font-size="190" fill="#333333" text-anchor="end" dominant-baseline="central">3.</text>
-<text x="9953.2" y="28295" font-size="190" fill="#333333" text-anchor="start" dominant-baseline="central">ESPESORES: Muros exteriores 15 cm | Tabiques interiores</text>
-<text x="9953.2" y="28635" font-size="190" fill="#333333" text-anchor="start" dominant-baseline="central">10 cm | Altura piso-techo 2.80 m (libre 2.60 m).</text>
-<text x="9806.2" y="28975" font-size="190" fill="#333333" text-anchor="end" dominant-baseline="central">4.</text>
-<text x="9953.2" y="28975" font-size="190" fill="#333333" text-anchor="start" dominant-baseline="central">PUERTAS: Entradas 90 cm | Dormitorios 80-85 cm | Baños</text>
-<text x="9953.2" y="29315" font-size="190" fill="#333333" text-anchor="start" dominant-baseline="central">abatibles 78 cm (hoja 72.5 cm) | Lav. N/S plegables 80 cm</text>
-<text x="9953.2" y="29655" font-size="190" fill="#333333" text-anchor="start" dominant-baseline="central">| Ventanal izq. 180 cm.</text>
-<text x="9806.2" y="29995" font-size="190" fill="#333333" text-anchor="end" dominant-baseline="central">5.</text>
-<text x="9953.2" y="29995" font-size="190" fill="#333333" text-anchor="start" dominant-baseline="central">VENTILACIÓN BAÑO FRENTE: Instalar tragaluz/claraboya</text>
-<text x="9953.2" y="30335" font-size="190" fill="#333333" text-anchor="start" dominant-baseline="central">cenital 60x60 cm en cubierta sobre ducha o extractor</text>
-<text x="9953.2" y="30675" font-size="190" fill="#333333" text-anchor="start" dominant-baseline="central">eléctrico al techo.</text>
-<text x="9806.2" y="31015" font-size="190" fill="#333333" text-anchor="end" dominant-baseline="central">6.</text>
-<text x="9953.2" y="31015" font-size="190" fill="#333333" text-anchor="start" dominant-baseline="central">INSTALACIONES: Eje húmedo continuo en muro izquierdo</text>
-<text x="9953.2" y="31355" font-size="190" fill="#333333" text-anchor="start" dominant-baseline="central">(Baño Fondo, Lav. N, Cocina Fondo, Lav. S, Cocina Frente,</text>
-<text x="9953.2" y="31695" font-size="190" fill="#333333" text-anchor="start" dominant-baseline="central">Baño Frente).</text>
+<text x="9953.2" y="27615" font-size="190" fill="#333333" text-anchor="start" dominant-baseline="central">CÓMO LEER LAS MEDIDAS: Los números están en milímetros</text>
+<text x="9953.2" y="27955" font-size="190" fill="#333333" text-anchor="start" dominant-baseline="central">(ej. 3400 = 3.40 m = 340 cm). Ancho total: 5.00 m | Largo</text>
+<text x="9953.2" y="28295" font-size="190" fill="#333333" text-anchor="start" dominant-baseline="central">total: 21.00 m.</text>
+<text x="9806.2" y="28635" font-size="190" fill="#333333" text-anchor="end" dominant-baseline="central">3.</text>
+<text x="9953.2" y="28635" font-size="190" fill="#333333" text-anchor="start" dominant-baseline="central">PAREDES Y ALTURA: Paredes exteriores 15 cm | Paredes</text>
+<text x="9953.2" y="28975" font-size="190" fill="#333333" text-anchor="start" dominant-baseline="central">internas 10 cm (bloque alivianado 7-9 cm o gypsum) |</text>
+<text x="9953.2" y="29315" font-size="190" fill="#333333" text-anchor="start" dominant-baseline="central">Altura libre 2.60 m.</text>
+<text x="9806.2" y="29655" font-size="190" fill="#333333" text-anchor="end" dominant-baseline="central">4.</text>
+<text x="9953.2" y="29655" font-size="190" fill="#333333" text-anchor="start" dominant-baseline="central">PUERTAS: Entradas 90 cm | Cuartos 80-85 cm | Baños</text>
+<text x="9953.2" y="29995" font-size="190" fill="#333333" text-anchor="start" dominant-baseline="central">abatibles 78 cm (cierran bien ruido/olores) | Lav.</text>
+<text x="9953.2" y="30335" font-size="190" fill="#333333" text-anchor="start" dominant-baseline="central">plegables tipo acordeón 80 cm.</text>
+<text x="9806.2" y="30675" font-size="190" fill="#333333" text-anchor="end" dominant-baseline="central">5.</text>
+<text x="9953.2" y="30675" font-size="190" fill="#333333" text-anchor="start" dominant-baseline="central">DISTRIBUIDORES (Dist. N y Dist. S): Pequeños pasillos</text>
+<text x="9953.2" y="31015" font-size="190" fill="#333333" text-anchor="start" dominant-baseline="central">privados que separan la sala del baño y cuarto (el baño</text>
+<text x="9953.2" y="31355" font-size="190" fill="#333333" text-anchor="start" dominant-baseline="central">no se ve desde el sofá).</text>
+<text x="9806.2" y="31695" font-size="190" fill="#333333" text-anchor="end" dominant-baseline="central">6.</text>
+<text x="9953.2" y="31695" font-size="190" fill="#333333" text-anchor="start" dominant-baseline="central">BAÑO FRENTE Y TUBERÍAS: Poner tragaluz 60x60 cm o</text>
+<text x="9953.2" y="32035" font-size="190" fill="#333333" text-anchor="start" dominant-baseline="central">extractor al techo en Baño Frente. Agua y desagüe</text>
+<text x="9953.2" y="32375" font-size="190" fill="#333333" text-anchor="start" dominant-baseline="central">alineados en pared izquierda.</text>
 </g>
 <g><polygon points="7475,-3495 7250,-2775 7475,-2932.5 7700,-2775" fill="#333333" transform="rotate(0 7475 -3045)"/><text x="7475" y="-3703" font-size="260" fill="#333333" text-anchor="middle" dominant-baseline="central">N</text></g>
 <g><rect x="-75" y="22825" width="1000" height="140" fill="#333333"/><rect x="925" y="22825" width="1000" height="140" fill="none" stroke="#333333" stroke-width="18"/><text x="-75" y="23165" font-size="200" fill="#333333" text-anchor="start" dominant-baseline="central">0</text><text x="1925" y="23165" font-size="200" fill="#333333" text-anchor="middle" dominant-baseline="central">2 m</text></g>

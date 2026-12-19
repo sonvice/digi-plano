@@ -9,7 +9,7 @@ AC1015
 9
 $HANDSEED
 5
-833
+835
 9
 $INSUNITS
 70
@@ -411,7 +411,7 @@ CONTINUOUS
 0
 LAYER
 5
-81F
+821
 330
 3
 100
@@ -433,7 +433,7 @@ CONTINUOUS
 0
 LAYER
 5
-820
+822
 330
 3
 100
@@ -455,7 +455,7 @@ CONTINUOUS
 0
 LAYER
 5
-821
+823
 330
 3
 100
@@ -477,7 +477,7 @@ CONTINUOUS
 0
 LAYER
 5
-822
+824
 330
 3
 100
@@ -499,7 +499,7 @@ CONTINUOUS
 0
 LAYER
 5
-823
+825
 330
 3
 100
@@ -521,7 +521,7 @@ CONTINUOUS
 0
 LAYER
 5
-824
+826
 330
 3
 100
@@ -543,7 +543,7 @@ CONTINUOUS
 0
 LAYER
 5
-825
+827
 330
 3
 100
@@ -565,7 +565,7 @@ CONTINUOUS
 0
 LAYER
 5
-826
+828
 330
 3
 100
@@ -587,7 +587,7 @@ CONTINUOUS
 0
 LAYER
 5
-827
+829
 330
 3
 100
@@ -609,7 +609,7 @@ CONTINUOUS
 0
 LAYER
 5
-828
+82A
 330
 3
 100
@@ -631,7 +631,7 @@ CONTINUOUS
 0
 LAYER
 5
-829
+82B
 330
 3
 100
@@ -653,7 +653,7 @@ CONTINUOUS
 0
 LAYER
 5
-82A
+82C
 330
 3
 100
@@ -675,7 +675,7 @@ CONTINUOUS
 0
 LAYER
 5
-82B
+82D
 330
 3
 100
@@ -697,7 +697,7 @@ CONTINUOUS
 0
 LAYER
 5
-82C
+82E
 330
 3
 100
@@ -719,7 +719,7 @@ CONTINUOUS
 0
 LAYER
 5
-82D
+82F
 330
 3
 100
@@ -741,7 +741,7 @@ CONTINUOUS
 0
 LAYER
 5
-82E
+830
 330
 3
 100
@@ -763,7 +763,7 @@ CONTINUOUS
 0
 LAYER
 5
-82F
+831
 330
 3
 100
@@ -785,7 +785,7 @@ CONTINUOUS
 0
 LAYER
 5
-830
+832
 330
 3
 100
@@ -807,7 +807,7 @@ CONTINUOUS
 0
 LAYER
 5
-831
+833
 330
 3
 100
@@ -829,7 +829,7 @@ CONTINUOUS
 0
 LAYER
 5
-832
+834
 330
 3
 100
@@ -979,7 +979,7 @@ Standard
 0
 DIMSTYLE
 105
-81E
+820
 330
 8
 100
@@ -46647,7 +46647,7 @@ AcDbLine
 11
 16953.2
 21
--31865
+-32545
 0
 LINE
 5
@@ -46663,11 +46663,11 @@ AcDbLine
 10
 16953.2
 20
--31865
+-32545
 11
 9603.2
 21
--31865
+-32545
 0
 LINE
 5
@@ -46683,7 +46683,7 @@ AcDbLine
 10
 9603.2
 20
--31865
+-32545
 11
 9603.2
 21
@@ -46907,7 +46907,7 @@ AcDbText
 40
 136.04
 1
-COTAS EN PLANO: mil\U+00EDmetros (ej. 3400 = 3.40 m = 340 cm).
+C\U+00D3MO LEER LAS MEDIDAS: Los n\U+00FAmeros est\U+00E1n en mil\U+00EDmetros
 72
 0
 11
@@ -46937,7 +46937,7 @@ AcDbText
 40
 136.04
 1
-Ancho total: 5.00 m | Largo total: 21.00 m.
+(ej. 3400 = 3.40 m = 340 cm). Ancho total: 5.00 m | Largo
 72
 0
 11
@@ -46961,17 +46961,17 @@ A-ANNO
 100
 AcDbText
 10
-9806.2
+9953.2
 20
 -28295
 40
 136.04
 1
-3.
+total: 21.00 m.
 72
-2
+0
 11
-9806.2
+9953.2
 21
 -28295
 100
@@ -46991,19 +46991,19 @@ A-ANNO
 100
 AcDbText
 10
-9953.2
+9806.2
 20
--28295
+-28635
 40
 136.04
 1
-ESPESORES: Muros exteriores 15 cm | Tabiques interiores
+3.
 72
-0
+2
 11
-9953.2
+9806.2
 21
--28295
+-28635
 100
 AcDbText
 73
@@ -47027,7 +47027,7 @@ AcDbText
 40
 136.04
 1
-10 cm | Altura piso-techo 2.80 m (libre 2.60 m).
+PAREDES Y ALTURA: Paredes exteriores 15 cm | Paredes
 72
 0
 11
@@ -47051,17 +47051,17 @@ A-ANNO
 100
 AcDbText
 10
-9806.2
+9953.2
 20
 -28975
 40
 136.04
 1
-4.
+internas 10 cm (bloque alivianado 7-9 cm o gypsum) |
 72
-2
+0
 11
-9806.2
+9953.2
 21
 -28975
 100
@@ -47083,17 +47083,17 @@ AcDbText
 10
 9953.2
 20
--28975
+-29315
 40
 136.04
 1
-PUERTAS: Entradas 90 cm | Dormitorios 80-85 cm | Ba\U+00F1os
+Altura libre 2.60 m.
 72
 0
 11
 9953.2
 21
--28975
+-29315
 100
 AcDbText
 73
@@ -47111,19 +47111,19 @@ A-ANNO
 100
 AcDbText
 10
-9953.2
+9806.2
 20
--29315
+-29655
 40
 136.04
 1
-abatibles 78 cm (hoja 72.5 cm) | Lav. N/S plegables 80 cm
+4.
 72
-0
+2
 11
-9953.2
+9806.2
 21
--29315
+-29655
 100
 AcDbText
 73
@@ -47147,7 +47147,7 @@ AcDbText
 40
 136.04
 1
-| Ventanal izq. 180 cm.
+PUERTAS: Entradas 90 cm | Cuartos 80-85 cm | Ba\U+00F1os
 72
 0
 11
@@ -47171,17 +47171,17 @@ A-ANNO
 100
 AcDbText
 10
-9806.2
+9953.2
 20
 -29995
 40
 136.04
 1
-5.
+abatibles 78 cm (cierran bien ruido/olores) | Lav.
 72
-2
+0
 11
-9806.2
+9953.2
 21
 -29995
 100
@@ -47203,17 +47203,17 @@ AcDbText
 10
 9953.2
 20
--29995
+-30335
 40
 136.04
 1
-VENTILACI\U+00D3N BA\U+00D1O FRENTE: Instalar tragaluz/claraboya
+plegables tipo acorde\U+00F3n 80 cm.
 72
 0
 11
 9953.2
 21
--29995
+-30335
 100
 AcDbText
 73
@@ -47231,19 +47231,19 @@ A-ANNO
 100
 AcDbText
 10
-9953.2
+9806.2
 20
--30335
+-30675
 40
 136.04
 1
-cenital 60x60 cm en cubierta sobre ducha o extractor
+5.
 72
-0
+2
 11
-9953.2
+9806.2
 21
--30335
+-30675
 100
 AcDbText
 73
@@ -47267,7 +47267,7 @@ AcDbText
 40
 136.04
 1
-el\U+00E9ctrico al techo.
+DISTRIBUIDORES (Dist. N y Dist. S): Peque\U+00F1os pasillos
 72
 0
 11
@@ -47291,17 +47291,17 @@ A-ANNO
 100
 AcDbText
 10
-9806.2
+9953.2
 20
 -31015
 40
 136.04
 1
-6.
+privados que separan la sala del ba\U+00F1o y cuarto (el ba\U+00F1o
 72
-2
+0
 11
-9806.2
+9953.2
 21
 -31015
 100
@@ -47323,17 +47323,17 @@ AcDbText
 10
 9953.2
 20
--31015
+-31355
 40
 136.04
 1
-INSTALACIONES: Eje h\U+00FAmedo continuo en muro izquierdo
+no se ve desde el sof\U+00E1).
 72
 0
 11
 9953.2
 21
--31015
+-31355
 100
 AcDbText
 73
@@ -47351,19 +47351,19 @@ A-ANNO
 100
 AcDbText
 10
-9953.2
+9806.2
 20
--31355
+-31695
 40
 136.04
 1
-(Ba\U+00F1o Fondo, Lav. N, Cocina Fondo, Lav. S, Cocina Frente,
+6.
 72
-0
+2
 11
-9953.2
+9806.2
 21
--31355
+-31695
 100
 AcDbText
 73
@@ -47387,13 +47387,73 @@ AcDbText
 40
 136.04
 1
-Ba\U+00F1o Frente).
+BA\U+00D1O FRENTE Y TUBER\U+00CDAS: Poner tragaluz 60x60 cm o
 72
 0
 11
 9953.2
 21
 -31695
+100
+AcDbText
+73
+2
+0
+TEXT
+5
+81E
+330
+11
+100
+AcDbEntity
+8
+A-ANNO
+100
+AcDbText
+10
+9953.2
+20
+-32035
+40
+136.04
+1
+extractor al techo en Ba\U+00F1o Frente. Agua y desag\U+00FCe
+72
+0
+11
+9953.2
+21
+-32035
+100
+AcDbText
+73
+2
+0
+TEXT
+5
+81F
+330
+11
+100
+AcDbEntity
+8
+A-ANNO
+100
+AcDbText
+10
+9953.2
+20
+-32375
+40
+136.04
+1
+alineados en pared izquierda.
+72
+0
+11
+9953.2
+21
+-32375
 100
 AcDbText
 73

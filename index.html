@@ -547,6 +547,7 @@
           btn.dataset.id = v.id;
           const m = v.id.match(/-v(\d+)$/);
           if (v.id.endsWith('-original')) btn.textContent = 'Original';
+          else if (m && m[1] === '3') btn.textContent = 'V3 · Eléctrico';
           else if (m) btn.textContent = `V${m[1]}`;
           else btn.textContent = v.id;
           btn.title = v.label;

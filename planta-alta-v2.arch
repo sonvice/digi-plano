@@ -139,11 +139,11 @@ plan "Planta Alta V2 — Modificada (5.00 x 21.00 m)" {
   legend
 
   notes "ORIENTACIÓN REAL: Abajo = Fachada Calle (retiro frontal 0.50 m) | Derecha = Ventanas laterales | Izquierda = Medianera ciega."
-        "COTAS EN PLANO: milímetros (ej. 3400 = 3.40 m = 340 cm). Ancho total: 5.00 m | Largo total: 21.00 m."
-        "ESPESORES: Muros exteriores 15 cm | Tabiques interiores 10 cm | Altura piso-techo 2.80 m (libre 2.60 m)."
-        "PUERTAS: Entradas 90 cm | Dormitorios 80-85 cm | Baños abatibles 78 cm (hoja 72.5 cm) | Lav. N/S plegables 80 cm | Ventanal izq. 180 cm."
-        "VENTILACIÓN BAÑO FRENTE: Instalar tragaluz/claraboya cenital 60x60 cm en cubierta sobre ducha o extractor eléctrico al techo."
-        "INSTALACIONES: Eje húmedo continuo en muro izquierdo (Baño Fondo, Lav. N, Cocina Fondo, Lav. S, Cocina Frente, Baño Frente)."
+        "CÓMO LEER LAS MEDIDAS: Los números están en milímetros (ej. 3400 = 3.40 m = 340 cm). Ancho total: 5.00 m | Largo total: 21.00 m."
+        "PAREDES Y ALTURA: Paredes exteriores 15 cm | Paredes internas 10 cm (bloque alivianado 7-9 cm o gypsum) | Altura libre 2.60 m."
+        "PUERTAS: Entradas 90 cm | Cuartos 80-85 cm | Baños abatibles 78 cm (cierran bien ruido/olores) | Lav. plegables tipo acordeón 80 cm."
+        "DISTRIBUIDORES (Dist. N y Dist. S): Pequeños pasillos privados que separan la sala del baño y cuarto (el baño no se ve desde el sofá)."
+        "BAÑO FRENTE Y TUBERÍAS: Poner tragaluz 60x60 cm o extractor al techo en Baño Frente. Agua y desagüe alineados en pared izquierda."
 
   title {
     project "Planta Alta V2 — Calle"
