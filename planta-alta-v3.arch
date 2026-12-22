@@ -137,11 +137,11 @@ plan "Planta Alta V3 — Eléctrico y A/C (5.00 x 21.00 m)" {
         "4 PUNTOS A/C SPLIT 220V (pared derecha, lado ventanas): Dorm. Fondo (12k), Sala Fondo (18k), Sala Frente (18k), Dorm. Frente (12k) — 20A c/u."
         "CIRCUITOS POR DEPTO: Luces LED (15A) | Enchufes 110V (20A) | Cocina/Baño/Lav. con protección GFCI (20A) | A/C 220V (2x20A)."
         "BAÑO FRENTE: Prever punto eléctrico en techo para extractor de olores (junto a la luz o con apagador aparte) o tragaluz 60x60 cm."
-        "REFERENCIA: Plano eléctrico generado con archlang-mep (reglas 120V/240V) + Excel de replanteo y materiales adjunto."
+        "REFERENCIA: Plano eléctrico preliminar (reglas 120V/240V) + Excel de replanteo y materiales adjunto."
 
   title {
     project "V3 — Plano Eléctrico"
-    drawn_by "ArchLang + MEP"
+    drawn_by "Digi-Plano"
     date "2026-12-19"
     number "E-01"
     revision "V3 Eléc"

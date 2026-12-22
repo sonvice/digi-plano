@@ -147,7 +147,7 @@ plan "Planta Alta V2 — Modificada (5.00 x 21.00 m)" {
 
   title {
     project "Planta Alta V2 — Calle"
-    drawn_by "ArchLang + Antigravity"
+    drawn_by "Digi-Plano"
     date "2026-12-18"
     number "A-02"
     revision "V2 Obra"

@@ -145,7 +145,7 @@ plan "Planta Alta — 5.00 x 21.00 m" {
 
   title {
     project "Planta Alta (5 x 21 m)"
-    drawn_by "ArchLang + Antigravity"
+    drawn_by "Digi-Plano"
     date "2026-12-07"
     number "A-01"
     revision "Rev 1"
