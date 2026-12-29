@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Planta Alta V2 - Maqueta 3D (5.00 × 21.00 m)</title>
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/build/three.module.js",
+        "three/addons/": "./vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg: #d9d2c7;
+      --surface: rgba(247, 245, 240, 0.94);
+      --border: #cfc8bc;
+      --text: #1f2226;
+      --muted: #5a5e66;
+      --accent: #22262b;
+      --accent-text: #f7f5f0;
+      --hover: #ebe6dd;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+    #viewport {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+    }
+    #viewport canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .topbar {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      pointer-events: none;
+      z-index: 10;
+      flex-wrap: wrap;
+    }
+    .bar-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      pointer-events: auto;
+      backdrop-filter: blur(8px);
+    }
+    .title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      padding: 0 8px 0 4px;
+      white-space: nowrap;
+    }
+    .sep {
+      width: 1px;
+      height: 18px;
+      background: var(--border);
+    }
+    a.link-btn, button {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      font: inherit;
+      font-weight: 500;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+    a.link-btn:hover, button:hover {
+      background: var(--hover);
+    }
+    button.active {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+    button.primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+    button.primary:hover {
+      background: #363b42;
+      border-color: #363b42;
+    }
+    button.secondary {
+      border-color: var(--border);
+      background: #fffdf9;
+    }
+    button.secondary:hover {
+      background: var(--hover);
+    }
+    .presets {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+    #controls-panel {
+      position: fixed;
+      top: 64px;
+      right: 12px;
+      width: 248px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      z-index: 10;
+      backdrop-filter: blur(8px);
+      transition: opacity 150ms ease, transform 150ms ease;
+    }
+    #controls-panel.collapsed {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-4px);
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .field-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .field-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .val {
+      font-size: 12px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+    .seg {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background: #ebe6dd;
+      padding: 2px;
+      border-radius: 6px;
+    }
+    .seg button {
+      padding: 6px 4px;
+      font-size: 12px;
+      text-align: center;
+      border-radius: 4px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .checks {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    label.check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+    }
+    label.check input {
+      accent-color: var(--accent);
+      width: 14px;
+      height: 14px;
+      cursor: pointer;
+    }
+    #room-tooltip {
+      position: fixed;
+      pointer-events: none;
+      z-index: 20;
+      background: rgba(31, 34, 38, 0.9);
+      color: #f7f5f0;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    #load-status {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      z-index: 30;
+    }
+    @media (max-width: 720px) {
+      .topbar {
+        top: 8px;
+        left: 8px;
+        right: 8px;
+        gap: 6px;
+      }
+      .bar-group {
+        width: 100%;
+        justify-content: space-between;
+        gap: 4px;
+        padding: 4px;
+      }
+      .presets {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        width: 100%;
+        gap: 2px;
+      }
+      .presets button {
+        padding: 6px 2px;
+        font-size: 11px;
+        text-align: center;
+      }
+      .title, .sep {
+        display: none;
+      }
+      .bar-main {
+        flex-wrap: wrap;
+      }
+      .bar-main a.link-btn {
+        display: none;
+      }
+      .bar-actions {
+        gap: 6px;
+      }
+      .bar-actions a.mobile-back {
+        display: inline-block;
+        margin-right: auto;
+      }
+      a.link-btn, button {
+        padding: 6px 10px;
+        font-size: 11px;
+      }
+      #controls-panel {
+        top: auto;
+        bottom: 8px;
+        left: 8px;
+        right: 8px;
+        width: auto;
+      }
+      #controls-panel.collapsed {
+        transform: translateY(4px);
+      }
+    }
+    .mobile-back {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="viewport" aria-label="Modelo 3D Planta Alta V2"></div>
+  <div id="load-status">Cargando modelo 3D…</div>
+  <div id="room-tooltip" hidden></div>
+
+  <header class="topbar">
+    <div class="bar-group bar-main">
+      <a class="link-btn" href="./index.html">Visor 2D</a>
+      <span class="sep" aria-hidden="true"></span>
+      <h1 class="title">Planta Alta V2</h1>
+      <span class="sep" aria-hidden="true"></span>
+      <nav class="presets" aria-label="Vistas de cámara">
+        <button type="button" data-preset="iso" class="active">Isométrica</button>
+        <button type="button" data-preset="top">Superior</button>
+        <button type="button" data-preset="front">Fachada</button>
+        <button type="button" data-preset="fondo">Fondo</button>
+        <button type="button" data-preset="frente">Frente</button>
+      </nav>
+    </div>
+
+    <div class="bar-group bar-actions">
+      <a class="link-btn mobile-back" href="./index.html">Visor 2D</a>
+      <button type="button" id="btn-toggle-panel" class="secondary" aria-expanded="false" aria-controls="controls-panel">Ajustes</button>
+      <button type="button" id="btn-snapshot" class="primary">Descargar PNG</button>
+    </div>
+  </header>
+
+  <aside id="controls-panel" class="collapsed" aria-label="Ajustes de escena">
+    <div class="field">
+      <span class="field-label">Iluminación</span>
+      <div class="seg" role="group" aria-label="Iluminación">
+        <button type="button" data-mood="golden" class="active">Atardecer</button>
+        <button type="button" data-mood="day">Día</button>
+        <button type="button" data-mood="studio">Estudio</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="field-label">Entorno</span>
+      <div class="seg" role="group" aria-label="Entorno">
+        <button type="button" data-ctx="urban" class="active">Urbano</button>
+        <button type="button" data-ctx="studio">Estudio</button>
+        <button type="button" data-ctx="garden">Jardín</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="field-row">
+        <label class="field-label" for="cut-slider">Altura de muros</label>
+        <span class="val" id="cut-val">2.80 m</span>
+      </div>
+      <input id="cut-slider" type="range" min="1.2" max="2.8" step="0.05" value="2.8" />
+    </div>
+
+    <div class="checks">
+      <label class="check"><input id="toggle-detail" type="checkbox" checked />Muebles detallados</label>
+      <label class="check"><input id="toggle-dims" type="checkbox" checked />Cotas 5.00 × 21.00 m</label>
+      <label class="check"><input id="toggle-labels" type="checkbox" />Etiquetas de ambientes</label>
+      <label class="check"><input id="toggle-roof" type="checkbox" />Mostrar techo</label>
+    </div>
+  </aside>
+
+  <script type="module" src="./render3d/viewer.js"></script>
+</body>
+</html>
