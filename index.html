@@ -3,141 +3,206 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Digi-Plano — Planta Alta 2D & 3D (5.00 × 21.00 m)</title>
+  <title>Digi-Plano - Planta Alta 2D y 3D (5.00 × 21.00 m)</title>
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png" />
   <style>
     :root {
-      --bg: #0f172a;
-      --panel: #1e293b;
-      --border: #334155;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --green: #22c55e;
+      --bg: #d0cbc2;
+      --surface: rgba(247, 245, 240, 0.96);
+      --border: #cfc8bc;
+      --text: #1f2226;
+      --muted: #5a5e66;
+      --accent: #22262b;
+      --accent-text: #f7f5f0;
+      --hover: #ebe6dd;
+      --seg-bg: #ebe6dd;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: system-ui, -apple-system, sans-serif;
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background: var(--bg);
       color: var(--text);
-      height: 100vh;
+      font-size: 13px;
+      line-height: 1.4;
       display: flex;
       flex-direction: column;
-      overflow: hidden;
     }
-    header {
-      background: var(--panel);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 16px;
+    header.topbar {
+      padding: 12px 12px 8px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
+      z-index: 15;
     }
-    .left-bar {
+    .bar-group {
       display: flex;
       align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .title { font-weight: 700; font-size: 15px; }
-    .badge {
-      background: rgba(56, 189, 248, 0.15);
-      color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 500;
-    }
-    .version-tabs {
-      display: flex;
-      gap: 6px;
-      background: #0f172a;
-      padding: 3px;
-      border-radius: 8px;
+      gap: 8px;
+      background: var(--surface);
       border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      backdrop-filter: blur(8px);
     }
-    .version-tabs button {
-      border: none;
-      background: transparent;
-      padding: 5px 10px;
-      border-radius: 6px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-    .version-tabs button.active {
-      background: rgba(56, 189, 248, 0.22);
-      color: var(--accent);
+    .title {
       font-weight: 600;
+      font-size: 14px;
+      color: var(--text);
+      padding: 0 4px;
+      white-space: nowrap;
     }
-    .controls {
+    .sep {
+      width: 1px;
+      height: 18px;
+      background: var(--border);
+      flex-shrink: 0;
+    }
+    .version-tabs, .mode-tabs {
       display: flex;
       align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
+      gap: 2px;
+      background: var(--seg-bg);
+      padding: 2px;
+      border-radius: 6px;
     }
     button, a.btn {
-      background: #0f172a;
+      appearance: none;
+      background: transparent;
       color: var(--text);
-      border: 1px solid var(--border);
+      border: 1px solid transparent;
       padding: 6px 10px;
       border-radius: 6px;
+      font: inherit;
       font-size: 12px;
+      font-weight: 500;
       cursor: pointer;
       text-decoration: none;
-      transition: border-color 0.15s, background 0.15s;
+      white-space: nowrap;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
     }
     button:hover, a.btn:hover {
-      border-color: var(--accent);
-      background: #172554;
+      background: var(--hover);
     }
-    button.active {
-      border-color: var(--accent);
-      background: rgba(56, 189, 248, 0.2);
-      color: var(--accent);
-      font-weight: 600;
-    }
-    button.mode-3d.active {
-      border-color: #a855f7;
-      background: rgba(168, 85, 247, 0.22);
-      color: #d8b4fe;
-    }
-    .status {
-      font-size: 12px;
+    .version-tabs button, .mode-tabs button {
+      border-radius: 4px;
+      padding: 5px 10px;
       color: var(--muted);
+    }
+    .version-tabs button:hover, .mode-tabs button:hover {
+      background: rgba(255, 253, 249, 0.7);
+      color: var(--text);
+    }
+    .version-tabs button.active, .mode-tabs button.active, button.active {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+    button.secondary, a.btn.secondary {
+      border-color: var(--border);
+      background: #fffdf9;
+    }
+    button.secondary:hover, a.btn.secondary:hover {
+      background: var(--hover);
+    }
+    button.secondary.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+    a.btn.primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+    a.btn.primary:hover {
+      background: #363b42;
+      border-color: #363b42;
+    }
+    #options-panel {
+      position: fixed;
+      top: 64px;
+      right: 12px;
+      width: 248px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
       display: flex;
-      align-items: center;
+      flex-direction: column;
+      gap: 16px;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+      transition: opacity 150ms ease, transform 150ms ease;
+    }
+    #options-panel.collapsed {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-4px);
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .field-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .panel-stack {
+      display: flex;
+      flex-direction: column;
       gap: 6px;
     }
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--green);
-      display: inline-block;
+    .panel-stack button {
+      text-align: left;
+      width: 100%;
+    }
+    .zoom-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+    }
+    .zoom-row button {
+      text-align: center;
+      padding: 6px 4px;
+    }
+    .dl-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+    .dl-grid a.btn {
+      text-align: center;
+      padding: 6px 8px;
     }
     main {
       flex: 1;
       display: flex;
       overflow: hidden;
       position: relative;
+      padding: 0 12px 12px;
+      gap: 12px;
     }
     .pane {
       flex: 1;
       position: relative;
       overflow: hidden;
-      background: #e2e8f0;
+      background: #e4e0d8;
+      border: 1px solid var(--border);
+      border-radius: 8px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
     .pane.original {
-      border-right: 2px solid var(--border);
-      background: #1e293b;
+      background: #ebe6dd;
       display: none;
     }
     .pane.original.visible { display: flex; }
@@ -146,7 +211,7 @@
       display: none;
       width: 100%;
       height: 100%;
-      background: #0f172a;
+      background: #f7f5f0;
     }
     #view-3d-pane.visible { display: block; }
     #canvas-wrap {
@@ -163,117 +228,172 @@
     #svg-container {
       transform-origin: center center;
       transition: transform 0.05s linear;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
-      background: white;
+      box-shadow: 0 12px 32px rgba(31, 34, 38, 0.14);
+      background: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
     }
     #svg-container svg {
       display: block;
-      height: 88vh;
+      height: calc(100vh - 96px);
       width: auto;
-      max-width: 92vw;
+      max-width: 94vw;
       user-select: none;
     }
     .hover-zone {
       fill: transparent;
       stroke: transparent;
       cursor: pointer;
-      transition: fill 0.12s, stroke 0.12s;
+      transition: fill 120ms ease, stroke 120ms ease;
     }
     .hover-zone:hover {
-      fill: rgba(56, 189, 248, 0.16);
-      stroke: #0284c7;
-      stroke-width: 40;
+      fill: rgba(34, 38, 43, 0.07);
+      stroke: #22262b;
+      stroke-width: 32;
     }
     #tooltip {
       position: fixed;
       z-index: 9999;
       pointer-events: none;
       display: none;
-      background: rgba(15, 23, 42, 0.96);
-      color: #f8fafc;
-      border: 1px solid #38bdf8;
-      border-radius: 10px;
-      padding: 10px 13px;
-      font-size: 12.5px;
+      background: rgba(31, 34, 38, 0.94);
+      color: #f7f5f0;
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 12px;
       line-height: 1.45;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
-      max-width: 310px;
+      font-variant-numeric: tabular-nums;
+      max-width: 300px;
     }
     #tooltip .tt-title {
-      font-weight: 700;
-      font-size: 13.5px;
-      color: #38bdf8;
-      margin-bottom: 4px;
-      border-bottom: 1px solid #334155;
+      font-weight: 600;
+      font-size: 13px;
+      color: #f7f5f0;
+      margin-bottom: 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
       padding-bottom: 4px;
     }
     #tooltip .tt-row {
       display: flex;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
     }
-    #tooltip .tt-label { color: #94a3b8; }
-    #tooltip .tt-val { font-weight: 600; color: #f8fafc; text-align: right; }
+    #tooltip .tt-label { color: #cbd2da; }
+    #tooltip .tt-val { font-weight: 500; color: #f7f5f0; text-align: right; }
     #tooltip .tt-sub {
-      margin-top: 5px;
-      padding-top: 5px;
-      border-top: 1px dashed #334155;
-      font-size: 11.5px;
-      color: #cbd5e1;
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 11px;
+      color: #cbd2da;
     }
-    .hint {
-      position: absolute;
-      bottom: 12px;
-      right: 12px;
-      background: rgba(15, 23, 42, 0.85);
-      color: var(--muted);
-      padding: 6px 10px;
-      border-radius: 6px;
-      font-size: 12px;
-      pointer-events: none;
+    @media (max-width: 720px) {
+      header.topbar {
+        padding: 8px 8px 6px;
+        gap: 6px;
+      }
+      .bar-group {
+        width: 100%;
+        justify-content: space-between;
+        gap: 4px;
+        padding: 4px;
+      }
+      .title, .sep {
+        display: none;
+      }
+      .version-tabs, .mode-tabs {
+        flex: 1;
+      }
+      .version-tabs button, .mode-tabs button {
+        flex: 1;
+        text-align: center;
+        padding: 6px 4px;
+        font-size: 11px;
+      }
+      button, a.btn {
+        padding: 6px 8px;
+        font-size: 11px;
+      }
+      main {
+        padding: 0 8px 8px;
+        gap: 8px;
+      }
+      #svg-container svg {
+        height: calc(100vh - 116px);
+      }
+      #options-panel {
+        top: auto;
+        bottom: 8px;
+        left: 8px;
+        right: 8px;
+        width: auto;
+      }
+      #options-panel.collapsed {
+        transform: translateY(4px);
+      }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="left-bar">
-      <span class="title">Digi-Plano</span>
-      <span class="badge">5.00 × 21.00 m</span>
-      <div class="version-tabs" id="version-tabs"></div>
-      <span class="status"><span class="dot"></span><span id="sync-status">Listo</span></span>
+  <header class="topbar">
+    <div class="bar-group">
+      <h1 class="title">Digi-Plano</h1>
+      <span class="sep" aria-hidden="true"></span>
+      <div class="version-tabs" id="version-tabs" role="tablist" aria-label="Versiones del plano"></div>
+      <span class="sep" aria-hidden="true"></span>
+      <div class="mode-tabs" role="group" aria-label="Modo de vista">
+        <button id="btn-2d" type="button" class="active" onclick="setMode('2d')">Vista 2D</button>
+        <button id="btn-3d" type="button" onclick="setMode('3d')">Vista 3D</button>
+      </div>
     </div>
-    <div class="controls">
-      <button id="btn-2d" class="active" onclick="setMode('2d')">Vista 2D</button>
-      <button id="btn-3d" class="mode-3d" onclick="setMode('3d')">Vista 3D</button>
-      <button id="btn-tooltips" class="active" onclick="toggleTooltips()">Tooltips m/cm</button>
-      <button id="btn-compare" onclick="toggleCompare()">PDF Original</button>
-      <span id="zoom-controls">
-        <button onclick="zoom(1.2)">+ Zoom</button>
-        <button onclick="zoom(0.8)">− Zoom</button>
-        <button onclick="resetView()">Reset</button>
-      </span>
-      <a id="dl-pdf" class="btn" download>PDF</a>
-      <a id="dl-dxf" class="btn" download>DXF</a>
-      <a id="dl-svg" class="btn" download>SVG</a>
-      <a id="dl-glb" class="btn" download>3D (.glb)</a>
+
+    <div class="bar-group">
+      <button id="btn-toggle-options" type="button" class="secondary" aria-expanded="false" aria-controls="options-panel">Ajustes</button>
+      <a id="link-render-3d" class="btn primary" style="display:none">Maqueta 3D</a>
     </div>
   </header>
 
+  <aside id="options-panel" class="collapsed" aria-label="Ajustes y descargas">
+    <div class="field">
+      <span class="field-label">Herramientas</span>
+      <div class="panel-stack">
+        <button id="btn-tooltips" type="button" class="secondary active" onclick="toggleTooltips()">Medidas al pasar</button>
+        <button id="btn-compare" type="button" class="secondary" onclick="toggleCompare()">PDF original</button>
+      </div>
+    </div>
+
+    <div class="field" id="zoom-controls">
+      <span class="field-label">Zoom 2D</span>
+      <div class="zoom-row">
+        <button type="button" class="secondary" onclick="zoom(0.8)">−</button>
+        <button type="button" class="secondary" onclick="resetView()">Reset</button>
+        <button type="button" class="secondary" onclick="zoom(1.2)">+</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="field-label">Descargar</span>
+      <div class="dl-grid">
+        <a id="dl-pdf" class="btn secondary" download>PDF</a>
+        <a id="dl-dxf" class="btn secondary" download>DXF</a>
+        <a id="dl-svg" class="btn secondary" download>SVG</a>
+        <a id="dl-glb" class="btn secondary" download>3D (.glb)</a>
+      </div>
+    </div>
+  </aside>
+
   <main>
     <div class="pane original" id="orig-pane">
-      <iframe src="./2023_04_06%2013_50-planta-alta.pdf"></iframe>
+      <iframe src="./2023_04_06%2013_50-planta-alta.pdf" title="PDF original"></iframe>
     </div>
     <div class="pane">
       <div id="canvas-wrap">
         <div id="svg-container"></div>
       </div>
       <div id="view-3d-pane">
-        <iframe id="iframe-3d"></iframe>
+        <iframe id="iframe-3d" title="Vista 3D del plano"></iframe>
       </div>
-      <div class="hint" id="hint-text">Pasa el ratón sobre ambientes, puertas o ventanas para ver medidas en m y cm · Rueda: zoom</div>
     </div>
   </main>
 
@@ -292,9 +412,15 @@
     const container = document.getElementById('svg-container');
     const view3dPane = document.getElementById('view-3d-pane');
     const iframe3d = document.getElementById('iframe-3d');
-    const statusEl = document.getElementById('sync-status');
-    const hintText = document.getElementById('hint-text');
     const tooltip = document.getElementById('tooltip');
+    const optionsPanel = document.getElementById('options-panel');
+    const btnToggleOptions = document.getElementById('btn-toggle-options');
+
+    btnToggleOptions.addEventListener('click', () => {
+      const collapsed = optionsPanel.classList.toggle('collapsed');
+      btnToggleOptions.textContent = collapsed ? 'Ajustes' : 'Ocultar';
+      btnToggleOptions.setAttribute('aria-expanded', String(!collapsed));
+    });
 
     const KIND_ES = {
       hinged: 'Puerta batiente',
@@ -360,17 +486,15 @@
       hideTooltip();
       document.getElementById('btn-2d').classList.toggle('active', mode === '2d');
       document.getElementById('btn-3d').classList.toggle('active', mode === '3d');
-      document.getElementById('zoom-controls').style.display = mode === '2d' ? 'inline' : 'none';
-      document.getElementById('btn-tooltips').style.display = mode === '2d' ? 'inline-block' : 'none';
+      document.getElementById('zoom-controls').style.display = mode === '2d' ? 'flex' : 'none';
+      document.getElementById('btn-tooltips').style.display = mode === '2d' ? 'block' : 'none';
       if (mode === '2d') {
         wrap.classList.remove('hidden');
         view3dPane.classList.remove('visible');
-        hintText.textContent = 'Pasa el ratón sobre ambientes, puertas o ventanas para ver medidas en m y cm · Rueda: zoom';
       } else {
         wrap.classList.add('hidden');
         view3dPane.classList.add('visible');
         if (currentId) iframe3d.src = `./${currentId}-3d.html?t=${Date.now()}`;
-        hintText.textContent = 'Vista 3D interactiva: arrastra para orbitar · rueda para zoom';
       }
     }
 
@@ -406,7 +530,7 @@
           <div class="tt-row"><span class="tt-label">En centímetros:</span><span class="tt-val">${fmtCm(b.w)} × ${fmtCm(b.h)}</span></div>
           <div class="tt-row"><span class="tt-label">Luz libre interior:</span><span class="tt-val">${fmtM(clearW)} × ${fmtM(clearH)}</span></div>
           <div class="tt-row"><span class="tt-label">Superficie útil:</span><span class="tt-val">${r.net_area_m2 ?? r.area_m2} m²</span></div>
-          <div class="tt-sub">Área a ejes: ${r.area_m2} m² · Altura libre: 2.60 m (260 cm)</div>
+          <div class="tt-sub">Área a ejes: ${r.area_m2} m² (altura libre 2.60 m)</div>
         `;
         rect.addEventListener('mouseenter', e => showTooltip(e, html));
         rect.addEventListener('mousemove', moveTooltip);
@@ -469,7 +593,7 @@
             <div class="tt-row"><span class="tt-label">Ancho:</span><span class="tt-val">${fmtBoth(w.width)}</span></div>
             <div class="tt-row"><span class="tt-label">Alto de hoja:</span><span class="tt-val">${fmtBoth(winH)}</span></div>
             <div class="tt-row"><span class="tt-label">Antepecho (desde piso):</span><span class="tt-val">${fmtBoth(sill)}</span></div>
-            <div class="tt-sub">Ambiente: ${roomMap[w.room]?.label || w.room} · Dintel: ${fmtM(head)}</div>
+            <div class="tt-sub">Ambiente: ${roomMap[w.room]?.label || w.room}, dintel ${fmtM(head)}</div>
           `;
           el.addEventListener('mouseenter', e => showTooltip(e, html));
           el.addEventListener('mousemove', moveTooltip);
@@ -496,7 +620,7 @@
           attachTooltips(svgEl, desc);
         }
       } catch (e) {
-        statusEl.textContent = 'Error cargando SVG';
+        console.error('Error cargando SVG', e);
       }
     }
 
@@ -515,6 +639,19 @@
       document.getElementById('dl-glb').href = `./${id}.glb`;
       document.getElementById('btn-3d').style.display = (v && v.has_3d_html) ? 'inline-block' : 'none';
       document.getElementById('dl-glb').style.display = (v && v.has_glb) ? 'inline-block' : 'none';
+      const renderLink = document.getElementById('link-render-3d');
+      if (renderLink) {
+        const v2 = versions.find(x => x.id === 'planta-alta-v2');
+        if (v && v.has_render_3d) {
+          renderLink.href = `./${id}-render-3d.html`;
+          renderLink.style.display = 'inline-block';
+        } else if (id === 'planta-alta-v3' && v2 && v2.has_render_3d) {
+          renderLink.href = './planta-alta-v2-render-3d.html';
+          renderLink.style.display = 'inline-block';
+        } else {
+          renderLink.style.display = 'none';
+        }
+      }
       if (mode === '3d' && v && v.has_3d_html) {
         iframe3d.src = `./${id}-3d.html?t=${Date.now()}`;
       }
@@ -525,13 +662,11 @@
         const apiRes = await fetch('./api/versions', { cache: 'no-store' });
         if (apiRes.ok) {
           isLocalServer = true;
-          statusEl.textContent = 'En vivo';
           return await apiRes.json();
         }
       } catch (_) {}
       const staticRes = await fetch('./versions.json', { cache: 'no-store' });
       isLocalServer = false;
-      statusEl.textContent = 'Online';
       return await staticRes.json();
     }
 
@@ -547,7 +682,7 @@
           btn.dataset.id = v.id;
           const m = v.id.match(/-v(\d+)$/);
           if (v.id.endsWith('-original')) btn.textContent = 'Original';
-          else if (m && m[1] === '3') btn.textContent = 'V3 · Eléctrico';
+          else if (m && m[1] === '3') btn.textContent = 'V3 Eléctrico';
           else if (m) btn.textContent = `V${m[1]}`;
           else btn.textContent = v.id;
           btn.title = v.label;
@@ -587,11 +722,10 @@
         if (lastMod && mod && mod !== lastMod) {
           loadSvgAndTooltips(currentId);
           if (mode === '3d') iframe3d.src = `./${currentId}-3d.html?t=${Date.now()}`;
-          statusEl.textContent = 'Actualizado ' + new Date().toLocaleTimeString();
         }
         lastMod = mod;
       } catch (e) {
-        statusEl.textContent = 'Desconectado';
+        console.warn('Desconectado del servidor local', e);
       }
     }
 

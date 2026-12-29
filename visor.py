@@ -43,6 +43,7 @@ def list_versions():
             "has_png": os.path.exists(os.path.join(DIR, f"{stem}.png")),
             "has_glb": os.path.exists(os.path.join(DIR, f"{stem}.glb")),
             "has_3d_html": os.path.exists(os.path.join(DIR, f"{stem}-3d.html")),
+            "has_render_3d": os.path.exists(os.path.join(DIR, f"{stem}-render-3d.html")),
         })
     return versions
 
