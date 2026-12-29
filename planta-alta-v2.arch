@@ -144,6 +144,7 @@ plan "Planta Alta V2 — Modificada (5.00 x 21.00 m)" {
         "PUERTAS: Entradas 90 cm | Cuartos 80-85 cm | Baños abatibles 78 cm (cierran bien ruido/olores) | Lav. plegables tipo acordeón 80 cm."
         "DISTRIBUIDORES (Dist. N y Dist. S): Pequeños pasillos privados que separan la sala del baño y cuarto (el baño no se ve desde el sofá)."
         "BAÑO FRENTE Y TUBERÍAS: Poner tragaluz 60x60 cm o extractor al techo en Baño Frente. Agua y desagüe alineados en pared izquierda."
+        "PASO DIST. S (MOCHETAS 10 cm): Las jambas de 10 cm a cada lado del vano de 85 cm no son estructurales; rematan esquina, alojan interruptores o marco/puerta futura (sin ellas: 1.05 m libre)."
 
   title {
     project "Planta Alta V2 — Calle"
